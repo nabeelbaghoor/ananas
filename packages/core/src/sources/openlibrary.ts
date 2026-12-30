@@ -61,8 +61,9 @@ export const openLibrary: PerLanguageSource = {
   mode: 'per-language',
   async search({ text, lang, limit }, ctx) {
     const url = withParams('https://openlibrary.org/search.json', {
-      q: text,
-      language: LANG3[lang],
+      // They refuse queries under three characters, but 地震 (earthquake) is a whole word in two.
+      // With the language as part of the query it is long enough.
+      q: `${text} language:${LANG3[lang]}`,
       limit: Math.min(limit, 10),
       fields: 'key,title,author_name,first_publish_year,cover_i,edition_count',
     });
