@@ -12,6 +12,7 @@ You can write issues, comments and pull requests in any language.
 - [Add a source](#add-a-source)
 - [Change the ranking](#change-the-ranking)
 - [Pull requests](#pull-requests)
+- [What you can expect from us](#what-you-can-expect-from-us)
 
 ## Without code
 
@@ -135,3 +136,16 @@ Ranking lives in [`packages/core/src/rank`](packages/core/src/rank). Run `npm ru
 - You are responsible for what you send, whatever tools you used to write it. Please understand it before you send it.
 
 First pull request ever? Good place for it. Nobody will be annoyed by a question here.
+
+## What you can expect from us
+
+- **An answer within a day,** in your language when we can. If we missed you, write again. That is not rude, it helps.
+- **"Can I take this?"** Yes. Say so in the issue and it is yours. If life gets in the way, just tell us. After three quiet weeks it is free for others again, and you can come back any time.
+- **Small wishes do not hold up a pull request.** If it makes Ananas better, it goes in, and we polish the rest later. If something has to change, you get the reason, and the exact change where possible.
+- **A no comes early and with a reason,** before you put a weekend into it. The usual reason is the one rule everything here follows: no account, no key, no tracking, no server bill.
+- **Changes to the build, the workflows and the dependencies** are always made by a maintainer, for safety. Send them anyway. If they are good, they go in with your name on the commit.
+- **Big decisions are made in the open.** They start as a post in [Ideas](https://github.com/nabeelbaghoor/ananas/discussions/categories/ideas), stay there for at least a week, and the reason for the decision is written down in the same place.
+- **Everybody who helps is named** in the release notes and in the [README](README.md#people). A newspaper, a corrected word or a good bug report counts as much as code.
+- **If you keep coming back,** we will ask what you would like to look after: a language, a region, a part of the code. That is how this project gets more maintainers.
+
+Things that are private, like a security problem, go through [SECURITY.md](SECURITY.md). How we treat each other is in the [Code of Conduct](CODE_OF_CONDUCT.md).
