@@ -3,6 +3,10 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    ignore:
+      # Follows the oldest Node version we support, not the newest one.
+      - dependency-name: "@types/node"
+        update-types: ["version-update:semver-major"]
     groups:
       everything: { patterns: ["*"], update-types: [minor, patch] }
   - package-ecosystem: github-actions

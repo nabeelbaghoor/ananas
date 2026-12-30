@@ -2,6 +2,20 @@ import { getLanguage, type Headline, type NewsIndex } from '@ananas/core';
 import { useEffect, useState } from 'react';
 import { countryName, useText } from '../i18n.ts';
 
+/**
+ * The newest headline in each language, from a newspaper that is really from there if we have one.
+ * The BBC writes in many languages, but its Urdu page is still London looking at Pakistan.
+ */
+function newestPerLanguage({ headlines, outlets }: NewsIndex): Map<string, Headline> {
+  const fromAbroad = (item: Headline) => item.l !== 'en' && ['GB', 'US'].includes(outlets[item.o]?.country ?? '');
+  const newest = new Map<string, Headline>();
+  for (const item of headlines) {
+    const have = newest.get(item.l);
+    if (!have || (fromAbroad(have) && !fromAbroad(item))) newest.set(item.l, item);
+  }
+  return new Map([...newest].sort(([, a], [, b]) => b.d - a.d));
+}
+
 /** The newest headline in each language. The front page of the world, in its own words. */
 export function RightNow({ reader }: { reader: string }) {
   const t = useText();
@@ -20,8 +34,7 @@ export function RightNow({ reader }: { reader: string }) {
   }, []);
 
   if (!index) return null;
-  const newest = new Map<string, Headline>();
-  for (const item of index.headlines) if (!newest.has(item.l)) newest.set(item.l, item);
+  const newest = newestPerLanguage(index);
   const headlines = [...newest.values()].filter((item) => item.l !== reader);
   return (
     <section className="now">
