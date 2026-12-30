@@ -108,8 +108,8 @@ I have wanted this since I was a kid. I built it as a Chrome extension, then as 
 
 Everybody who made Ananas better, newest last. Code, newspapers, places, translations and good bug reports all count.
 
-| Who | From | What |
-| --- | --- | --- |
+| Who                                               | From     | What                       |
+| ------------------------------------------------- | -------- | -------------------------- |
 | [Nabeel Hassan](https://github.com/nabeelbaghoor) | Pakistan | Started it, looks after it |
 
 There is a lot of room in this table. [Here is how to get into it.](CONTRIBUTING.md)
