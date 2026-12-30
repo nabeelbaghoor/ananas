@@ -1,0 +1,18 @@
+{
+  "name": "@ananas/web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ananas/core": "*",
+    "@fontsource-variable/bricolage-grotesque": "^5.2.10",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}
