@@ -3,6 +3,8 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly }
+    # Most bad releases are found within days. Let others find them first.
+    cooldown: { default-days: 7 }
     ignore:
       # Follows the oldest Node version we support, not the newest one.
       - dependency-name: "@types/node"
