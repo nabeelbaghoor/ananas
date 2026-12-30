@@ -1,0 +1,421 @@
+[
+  {
+    "name": "크몽 (Kmong)",
+    "kind": "freelance",
+    "country": "KR",
+    "language": "ko",
+    "about": "Freelancers selling design, software, marketing and translation as fixed packages",
+    "search": "https://kmong.com/search?keyword={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "위시켓 (Wishket)",
+    "kind": "freelance",
+    "country": "KR",
+    "language": "ko",
+    "about": "Software projects matched with freelancers and agencies",
+    "search": "https://www.wishket.com/project/?search={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "クラウドワークス (CrowdWorks)",
+    "kind": "freelance",
+    "country": "JP",
+    "language": "ja",
+    "about": "The other big one, with work from small tasks to full projects",
+    "search": "https://crowdworks.jp/public/jobs/search?search%5Bkeywords%5D={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "ココナラ (Coconala)",
+    "kind": "freelance",
+    "country": "JP",
+    "language": "ja",
+    "about": "People selling their skills, from illustrations to fortune telling",
+    "search": "https://coconala.com/search?keyword={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Kwork",
+    "kind": "freelance",
+    "country": "RU",
+    "language": "ru",
+    "about": "Services at fixed prices",
+    "search": "https://kwork.ru/search?query={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "99Freelas",
+    "kind": "freelance",
+    "country": "BR",
+    "language": "pt",
+    "about": "Brazilian freelance projects",
+    "search": "https://www.99freelas.com.br/projects?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "خمسات (Khamsat)",
+    "kind": "freelance",
+    "country": "AE",
+    "language": "ar",
+    "about": "Small services for the Arabic speaking world",
+    "search": "https://khamsat.com/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "مستقل (Mostaql)",
+    "kind": "freelance",
+    "country": "AE",
+    "language": "ar",
+    "about": "Larger freelance projects in Arabic",
+    "search": "https://mostaql.com/projects?keyword={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Bionluk",
+    "kind": "freelance",
+    "country": "TR",
+    "language": "tr",
+    "about": "Turkish freelance services",
+    "search": "https://bionluk.com/search?term={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "پونیشا (Ponisha)",
+    "kind": "freelance",
+    "country": "IR",
+    "language": "fa",
+    "about": "Iranian freelance projects",
+    "search": "https://ponisha.ir/search/projects?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Fastwork",
+    "kind": "freelance",
+    "country": "TH",
+    "language": "th",
+    "about": "Thai freelancers",
+    "search": "https://fastwork.co/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Fastwork Indonesia",
+    "kind": "freelance",
+    "country": "ID",
+    "language": "id",
+    "about": "Indonesian freelancers",
+    "search": "https://fastwork.id/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "知乎 (Zhihu)",
+    "kind": "questions",
+    "country": "CN",
+    "language": "zh",
+    "about": "Long, detailed answers to almost anything",
+    "search": "https://www.zhihu.com/search?type=content&q={q}"
+  },
+  {
+    "name": "네이버 지식iN (Naver Knowledge iN)",
+    "kind": "questions",
+    "country": "KR",
+    "language": "ko",
+    "about": "Questions and answers since 2002",
+    "search": "https://search.naver.com/search.naver?where=kin&query={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Yahoo!知恵袋",
+    "kind": "questions",
+    "country": "JP",
+    "language": "ja",
+    "about": "Japan's Yahoo Answers, still very alive",
+    "search": "https://chiebukuro.yahoo.co.jp/search?p={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Ответы Mail (Otvety)",
+    "kind": "questions",
+    "country": "RU",
+    "language": "ru",
+    "about": "Everyday questions and answers",
+    "search": "https://otvet.mail.ru/search/{q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "gutefrage",
+    "kind": "questions",
+    "country": "DE",
+    "language": "de",
+    "about": "German questions and answers",
+    "search": "https://www.gutefrage.net/suche?q={q}"
+  },
+  {
+    "name": "Ekşi Sözlük",
+    "kind": "questions",
+    "country": "TR",
+    "language": "tr",
+    "about": "A dictionary written by its users, and the best way to learn what Turkey thinks",
+    "search": "https://eksisozluk.com/?q={q}"
+  },
+  {
+    "name": "Pantip",
+    "kind": "questions",
+    "country": "TH",
+    "language": "th",
+    "about": "Thailand's biggest forum",
+    "search": "https://pantip.com/search?q={q}"
+  },
+  {
+    "name": "Kaskus",
+    "kind": "questions",
+    "country": "ID",
+    "language": "id",
+    "about": "Indonesia's biggest forum",
+    "search": "https://www.kaskus.co.id/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "디시인사이드 (DCInside)",
+    "kind": "questions",
+    "country": "KR",
+    "language": "ko",
+    "about": "Huge collection of Korean message boards",
+    "search": "https://search.dcinside.com/combine/q/{q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Qiita",
+    "kind": "developers",
+    "country": "JP",
+    "language": "ja",
+    "about": "Articles by Japanese programmers",
+    "search": "https://qiita.com/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Zenn",
+    "kind": "developers",
+    "country": "JP",
+    "language": "ja",
+    "about": "Articles and small books by Japanese programmers",
+    "search": "https://zenn.dev/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Хабр (Habr)",
+    "kind": "developers",
+    "country": "RU",
+    "language": "ru",
+    "about": "Deep technical articles",
+    "search": "https://habr.com/ru/search/?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "掘金 (Juejin)",
+    "kind": "developers",
+    "country": "CN",
+    "language": "zh",
+    "about": "Chinese developer articles",
+    "search": "https://juejin.cn/search?query={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "CSDN",
+    "kind": "developers",
+    "country": "CN",
+    "language": "zh",
+    "about": "The largest Chinese programming site",
+    "search": "https://so.csdn.net/so/search?q={q}"
+  },
+  {
+    "name": "velog",
+    "kind": "developers",
+    "country": "KR",
+    "language": "ko",
+    "about": "Korean developer blogs",
+    "search": "https://velog.io/search?q={q}"
+  },
+  {
+    "name": "OKKY",
+    "kind": "developers",
+    "country": "KR",
+    "language": "ko",
+    "about": "Korean developer community",
+    "search": "https://okky.kr/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Viblo",
+    "kind": "developers",
+    "country": "VN",
+    "language": "vi",
+    "about": "Vietnamese developer articles",
+    "search": "https://viblo.asia/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Developpez",
+    "kind": "developers",
+    "country": "FR",
+    "language": "fr",
+    "about": "French developer community",
+    "search": "https://www.developpez.com/actu/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "RuStore",
+    "kind": "apps",
+    "country": "RU",
+    "language": "ru",
+    "about": "Russia's own app store",
+    "search": "https://www.rustore.ru/catalog/search?query={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "哔哩哔哩 (Bilibili)",
+    "kind": "video",
+    "country": "CN",
+    "language": "zh",
+    "about": "Video, from anime to university lectures",
+    "search": "https://search.bilibili.com/all?keyword={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "ニコニコ動画 (Niconico)",
+    "kind": "video",
+    "country": "JP",
+    "language": "ja",
+    "about": "Video with comments flying over it",
+    "search": "https://www.nicovideo.jp/search/{q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "RUTUBE",
+    "kind": "video",
+    "country": "RU",
+    "language": "ru",
+    "about": "Russian video",
+    "search": "https://rutube.ru/search/?query={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "آپارات (Aparat)",
+    "kind": "video",
+    "country": "IR",
+    "language": "fa",
+    "about": "Iranian video",
+    "search": "https://www.aparat.com/search/{q}"
+  },
+  {
+    "name": "네이버 (Naver)",
+    "kind": "web",
+    "country": "KR",
+    "language": "ko",
+    "about": "The search engine most Koreans use",
+    "search": "https://search.naver.com/search.naver?query={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "다음 (Daum)",
+    "kind": "web",
+    "country": "KR",
+    "language": "ko",
+    "about": "Korean web search",
+    "search": "https://search.daum.net/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "百度 (Baidu)",
+    "kind": "web",
+    "country": "CN",
+    "language": "zh",
+    "about": "The search engine most of China uses",
+    "search": "https://www.baidu.com/s?wd={q}"
+  },
+  {
+    "name": "搜狗 (Sogou)",
+    "kind": "web",
+    "country": "CN",
+    "language": "zh",
+    "about": "Chinese web search that also covers WeChat articles",
+    "search": "https://www.sogou.com/web?query={q}"
+  },
+  {
+    "name": "Яндекс (Yandex)",
+    "kind": "web",
+    "country": "RU",
+    "language": "ru",
+    "about": "The search engine most of Russia uses",
+    "search": "https://yandex.ru/search/?text={q}"
+  },
+  {
+    "name": "Seznam",
+    "kind": "web",
+    "country": "CZ",
+    "language": "cs",
+    "about": "Czech web search",
+    "search": "https://search.seznam.cz/?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "Yahoo! JAPAN",
+    "kind": "web",
+    "country": "JP",
+    "language": "ja",
+    "about": "Still one of Japan's most used search engines",
+    "search": "https://search.yahoo.co.jp/search?p={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "CiNii Research",
+    "kind": "papers",
+    "country": "JP",
+    "language": "ja",
+    "about": "Japanese research papers, books and data",
+    "search": "https://cir.nii.ac.jp/all?q={q}"
+  },
+  {
+    "name": "J-STAGE",
+    "kind": "papers",
+    "country": "JP",
+    "language": "ja",
+    "about": "Full text of Japanese journals",
+    "search": "https://www.jstage.jst.go.jp/result/global/-char/ja?globalSearchKey={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "КиберЛенинка (CyberLeninka)",
+    "kind": "papers",
+    "country": "RU",
+    "language": "ru",
+    "about": "Open access Russian papers",
+    "search": "https://cyberleninka.ru/search?q={q}"
+  },
+  {
+    "name": "SciELO",
+    "kind": "papers",
+    "country": "BR",
+    "language": "pt",
+    "about": "Journals from Latin America, Spain, Portugal and South Africa",
+    "search": "https://search.scielo.org/?q={q}&lang=pt",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "DergiPark",
+    "kind": "papers",
+    "country": "TR",
+    "language": "tr",
+    "about": "Turkish academic journals",
+    "search": "https://dergipark.org.tr/tr/search?q={q}",
+    "checked": "2026-12-30"
+  },
+  {
+    "name": "HAL",
+    "kind": "papers",
+    "country": "FR",
+    "language": "fr",
+    "about": "French open research archive",
+    "search": "https://hal.science/search/index?q={q}"
+  }
+]

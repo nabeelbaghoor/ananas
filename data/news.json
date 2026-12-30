@@ -1,0 +1,583 @@
+[
+  {
+    "name": "Dawn",
+    "language": "en",
+    "country": "PK",
+    "homepage": "https://www.dawn.com",
+    "feed": "https://www.dawn.com/feeds/home"
+  },
+  {
+    "name": "Premium Times",
+    "language": "en",
+    "country": "NG",
+    "homepage": "https://www.premiumtimesng.com",
+    "feed": "https://www.premiumtimesng.com/feed"
+  },
+  {
+    "name": "ABC News Australia",
+    "language": "en",
+    "country": "AU",
+    "homepage": "https://www.abc.net.au/news",
+    "feed": "https://www.abc.net.au/news/feed/51120/rss.xml"
+  },
+  {
+    "name": "NPR",
+    "language": "en",
+    "country": "US",
+    "homepage": "https://www.npr.org",
+    "feed": "https://feeds.npr.org/1004/rss.xml"
+  },
+  {
+    "name": "自由時報 (Liberty Times)",
+    "language": "zh",
+    "country": "TW",
+    "homepage": "https://news.ltn.com.tw",
+    "feed": "https://news.ltn.com.tw/rss/all.xml"
+  },
+  {
+    "name": "RTHK",
+    "language": "zh",
+    "country": "HK",
+    "homepage": "https://news.rthk.hk",
+    "feed": "https://rthk9.rthk.hk/rthk/news/rss/c_expressnews_clocal.xml"
+  },
+  {
+    "name": "中新网 (China News Service)",
+    "language": "zh",
+    "country": "CN",
+    "homepage": "https://www.chinanews.com.cn",
+    "feed": "https://www.chinanews.com.cn/rss/scroll-news.xml"
+  },
+  {
+    "name": "BBC Chinese",
+    "language": "zh",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/zhongwen",
+    "feed": "https://feeds.bbci.co.uk/zhongwen/simp/rss.xml"
+  },
+  {
+    "name": "NDTV इंडिया (NDTV India)",
+    "language": "hi",
+    "country": "IN",
+    "homepage": "https://ndtv.in",
+    "feed": "https://feeds.feedburner.com/ndtvkhabar-latest"
+  },
+  {
+    "name": "BBC Hindi",
+    "language": "hi",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/hindi",
+    "feed": "https://feeds.bbci.co.uk/hindi/rss.xml"
+  },
+  {
+    "name": "El País",
+    "language": "es",
+    "country": "ES",
+    "homepage": "https://elpais.com",
+    "feed": "https://feeds.elpais.com/mrss-s/pages/ep/site/elpais.com/portada"
+  },
+  {
+    "name": "Clarín",
+    "language": "es",
+    "country": "AR",
+    "homepage": "https://www.clarin.com",
+    "feed": "https://www.clarin.com/rss/lo-ultimo/"
+  },
+  {
+    "name": "La Jornada",
+    "language": "es",
+    "country": "MX",
+    "homepage": "https://www.jornada.com.mx",
+    "feed": "https://www.jornada.com.mx/rss/edicion.xml"
+  },
+  {
+    "name": "La Tercera",
+    "language": "es",
+    "country": "CL",
+    "homepage": "https://www.latercera.com",
+    "feed": "https://www.latercera.com/arc/outboundfeeds/rss/?outputType=xml"
+  },
+  {
+    "name": "El Tiempo",
+    "language": "es",
+    "country": "CO",
+    "homepage": "https://www.eltiempo.com",
+    "feed": "https://www.eltiempo.com/rss/mundo.xml"
+  },
+  {
+    "name": "الجزيرة (Al Jazeera)",
+    "language": "ar",
+    "country": "QA",
+    "homepage": "https://www.aljazeera.net",
+    "feed": "https://www.aljazeera.net/aljazeerarss/a7c186be-1baa-4bd4-9d80-a84db769f779/73d0e1b4-532f-45ef-b135-bfdff8b8cab9"
+  },
+  {
+    "name": "هسبريس (Hespress)",
+    "language": "ar",
+    "country": "MA",
+    "homepage": "https://www.hespress.com",
+    "feed": "https://www.hespress.com/feed"
+  },
+  {
+    "name": "BBC Arabic",
+    "language": "ar",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/arabic",
+    "feed": "https://feeds.bbci.co.uk/arabic/rss.xml"
+  },
+  {
+    "name": "Le Monde",
+    "language": "fr",
+    "country": "FR",
+    "homepage": "https://www.lemonde.fr",
+    "feed": "https://www.lemonde.fr/rss/une.xml"
+  },
+  {
+    "name": "France 24",
+    "language": "fr",
+    "country": "FR",
+    "homepage": "https://www.france24.com",
+    "feed": "https://www.france24.com/fr/rss"
+  },
+  {
+    "name": "Seneweb",
+    "language": "fr",
+    "country": "SN",
+    "homepage": "https://www.seneweb.com",
+    "feed": "https://www.seneweb.com/feed"
+  },
+  {
+    "name": "Le Devoir",
+    "language": "fr",
+    "country": "CA",
+    "homepage": "https://www.ledevoir.com",
+    "feed": "https://www.ledevoir.com/rss/manchettes.xml"
+  },
+  {
+    "name": "প্রথম আলো (Prothom Alo)",
+    "language": "bn",
+    "country": "BD",
+    "homepage": "https://www.prothomalo.com",
+    "feed": "https://www.prothomalo.com/feed/"
+  },
+  {
+    "name": "BBC Bangla",
+    "language": "bn",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/bengali",
+    "feed": "https://feeds.bbci.co.uk/bengali/rss.xml"
+  },
+  {
+    "name": "G1",
+    "language": "pt",
+    "country": "BR",
+    "homepage": "https://g1.globo.com",
+    "feed": "https://g1.globo.com/rss/g1/"
+  },
+  {
+    "name": "Folha de S.Paulo",
+    "language": "pt",
+    "country": "BR",
+    "homepage": "https://www.folha.uol.com.br",
+    "feed": "https://feeds.folha.uol.com.br/emcimadahora/rss091.xml"
+  },
+  {
+    "name": "Público",
+    "language": "pt",
+    "country": "PT",
+    "homepage": "https://www.publico.pt",
+    "feed": "https://feeds.feedburner.com/PublicoRSS"
+  },
+  {
+    "name": "Agência Brasil",
+    "language": "pt",
+    "country": "BR",
+    "homepage": "https://agenciabrasil.ebc.com.br",
+    "feed": "https://agenciabrasil.ebc.com.br/rss/ultimasnoticias/feed.xml"
+  },
+  {
+    "name": "ТАСС (TASS)",
+    "language": "ru",
+    "country": "RU",
+    "homepage": "https://tass.ru",
+    "feed": "https://tass.ru/rss/v2.xml"
+  },
+  {
+    "name": "Коммерсантъ (Kommersant)",
+    "language": "ru",
+    "country": "RU",
+    "homepage": "https://www.kommersant.ru",
+    "feed": "https://www.kommersant.ru/RSS/news.xml"
+  },
+  {
+    "name": "Лента.ру (Lenta)",
+    "language": "ru",
+    "country": "RU",
+    "homepage": "https://lenta.ru",
+    "feed": "https://lenta.ru/rss/news"
+  },
+  {
+    "name": "РБК (RBC)",
+    "language": "ru",
+    "country": "RU",
+    "homepage": "https://www.rbc.ru",
+    "feed": "https://rssexport.rbc.ru/rbcnews/news/30/full.rss"
+  },
+  {
+    "name": "Meduza",
+    "language": "ru",
+    "country": "LV",
+    "homepage": "https://meduza.io",
+    "feed": "https://meduza.io/rss/all"
+  },
+  {
+    "name": "ایکسپریس نیوز (Express News)",
+    "language": "ur",
+    "country": "PK",
+    "homepage": "https://www.express.pk",
+    "feed": "https://www.express.pk/feed/"
+  },
+  {
+    "name": "BBC Urdu",
+    "language": "ur",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/urdu",
+    "feed": "https://feeds.bbci.co.uk/urdu/rss.xml"
+  },
+  {
+    "name": "Antara",
+    "language": "id",
+    "country": "ID",
+    "homepage": "https://www.antaranews.com",
+    "feed": "https://www.antaranews.com/rss/terkini.xml"
+  },
+  {
+    "name": "Tempo",
+    "language": "id",
+    "country": "ID",
+    "homepage": "https://www.tempo.co",
+    "feed": "https://rss.tempo.co/nasional"
+  },
+  {
+    "name": "CNN Indonesia",
+    "language": "id",
+    "country": "ID",
+    "homepage": "https://www.cnnindonesia.com",
+    "feed": "https://www.cnnindonesia.com/rss"
+  },
+  {
+    "name": "Tagesschau",
+    "language": "de",
+    "country": "DE",
+    "homepage": "https://www.tagesschau.de",
+    "feed": "https://www.tagesschau.de/index~rss2.xml"
+  },
+  {
+    "name": "Spiegel",
+    "language": "de",
+    "country": "DE",
+    "homepage": "https://www.spiegel.de",
+    "feed": "https://www.spiegel.de/schlagzeilen/index.rss"
+  },
+  {
+    "name": "ORF",
+    "language": "de",
+    "country": "AT",
+    "homepage": "https://orf.at",
+    "feed": "https://rss.orf.at/news.xml"
+  },
+  {
+    "name": "SRF",
+    "language": "de",
+    "country": "CH",
+    "homepage": "https://www.srf.ch",
+    "feed": "https://www.srf.ch/news/bnf/rss/1646"
+  },
+  {
+    "name": "NHK",
+    "language": "ja",
+    "country": "JP",
+    "homepage": "https://www.nhk.or.jp",
+    "feed": "https://www.nhk.or.jp/rss/news/cat0.xml"
+  },
+  {
+    "name": "朝日新聞 (Asahi)",
+    "language": "ja",
+    "country": "JP",
+    "homepage": "https://www.asahi.com",
+    "feed": "https://www.asahi.com/rss/asahi/newsheadlines.rdf"
+  },
+  {
+    "name": "毎日新聞 (Mainichi)",
+    "language": "ja",
+    "country": "JP",
+    "homepage": "https://mainichi.jp",
+    "feed": "https://mainichi.jp/rss/etc/mainichi-flash.rss"
+  },
+  {
+    "name": "ITmedia",
+    "language": "ja",
+    "country": "JP",
+    "homepage": "https://www.itmedia.co.jp",
+    "feed": "https://rss.itmedia.co.jp/rss/2.0/news_bursts.xml"
+  },
+  {
+    "name": "연합뉴스 (Yonhap)",
+    "language": "ko",
+    "country": "KR",
+    "homepage": "https://www.yna.co.kr",
+    "feed": "https://www.yna.co.kr/rss/news.xml"
+  },
+  {
+    "name": "한겨레 (Hankyoreh)",
+    "language": "ko",
+    "country": "KR",
+    "homepage": "https://www.hani.co.kr",
+    "feed": "https://www.hani.co.kr/rss/"
+  },
+  {
+    "name": "경향신문 (Kyunghyang)",
+    "language": "ko",
+    "country": "KR",
+    "homepage": "https://www.khan.co.kr",
+    "feed": "https://www.khan.co.kr/rss/rssdata/total_news.xml"
+  },
+  {
+    "name": "동아일보 (Dong-A Ilbo)",
+    "language": "ko",
+    "country": "KR",
+    "homepage": "https://www.donga.com",
+    "feed": "https://rss.donga.com/total.xml"
+  },
+  {
+    "name": "Anadolu Agency",
+    "language": "tr",
+    "country": "TR",
+    "homepage": "https://www.aa.com.tr",
+    "feed": "https://www.aa.com.tr/tr/rss/default?cat=guncel"
+  },
+  {
+    "name": "Hürriyet",
+    "language": "tr",
+    "country": "TR",
+    "homepage": "https://www.hurriyet.com.tr",
+    "feed": "https://www.hurriyet.com.tr/rss/anasayfa"
+  },
+  {
+    "name": "Cumhuriyet",
+    "language": "tr",
+    "country": "TR",
+    "homepage": "https://www.cumhuriyet.com.tr",
+    "feed": "https://www.cumhuriyet.com.tr/rss/son_dakika.xml"
+  },
+  {
+    "name": "BirGün",
+    "language": "tr",
+    "country": "TR",
+    "homepage": "https://www.birgun.net",
+    "feed": "https://www.birgun.net/rss/home"
+  },
+  {
+    "name": "ایرنا (IRNA)",
+    "language": "fa",
+    "country": "IR",
+    "homepage": "https://www.irna.ir",
+    "feed": "https://www.irna.ir/rss"
+  },
+  {
+    "name": "ایسنا (ISNA)",
+    "language": "fa",
+    "country": "IR",
+    "homepage": "https://www.isna.ir",
+    "feed": "https://www.isna.ir/rss"
+  },
+  {
+    "name": "BBC Persian",
+    "language": "fa",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/persian",
+    "feed": "https://feeds.bbci.co.uk/persian/rss.xml"
+  },
+  {
+    "name": "VnExpress",
+    "language": "vi",
+    "country": "VN",
+    "homepage": "https://vnexpress.net",
+    "feed": "https://vnexpress.net/rss/tin-moi-nhat.rss"
+  },
+  {
+    "name": "Tuổi Trẻ",
+    "language": "vi",
+    "country": "VN",
+    "homepage": "https://tuoitre.vn",
+    "feed": "https://tuoitre.vn/rss/tin-moi-nhat.rss"
+  },
+  {
+    "name": "ANSA",
+    "language": "it",
+    "country": "IT",
+    "homepage": "https://www.ansa.it",
+    "feed": "https://www.ansa.it/sito/ansait_rss.xml"
+  },
+  {
+    "name": "RMF24",
+    "language": "pl",
+    "country": "PL",
+    "homepage": "https://www.rmf24.pl",
+    "feed": "https://www.rmf24.pl/feed"
+  },
+  {
+    "name": "Укрінформ (Ukrinform)",
+    "language": "uk",
+    "country": "UA",
+    "homepage": "https://www.ukrinform.ua",
+    "feed": "https://www.ukrinform.ua/rss/block-lastnews"
+  },
+  {
+    "name": "มติชน (Matichon)",
+    "language": "th",
+    "country": "TH",
+    "homepage": "https://www.matichon.co.th",
+    "feed": "https://www.matichon.co.th/feed"
+  },
+  {
+    "name": "BBC Tamil",
+    "language": "ta",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/tamil",
+    "feed": "https://feeds.bbci.co.uk/tamil/rss.xml"
+  },
+  {
+    "name": "BBC Telugu",
+    "language": "te",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/telugu",
+    "feed": "https://feeds.bbci.co.uk/telugu/rss.xml"
+  },
+  {
+    "name": "BBC Marathi",
+    "language": "mr",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/marathi",
+    "feed": "https://feeds.bbci.co.uk/marathi/rss.xml"
+  },
+  {
+    "name": "Mwananchi",
+    "language": "sw",
+    "country": "TZ",
+    "homepage": "https://www.mwananchi.co.tz",
+    "feed": "https://www.mwananchi.co.tz/mw/rss.xml"
+  },
+  {
+    "name": "BBC Swahili",
+    "language": "sw",
+    "country": "GB",
+    "homepage": "https://www.bbc.com/swahili",
+    "feed": "https://feeds.bbci.co.uk/swahili/rss.xml"
+  },
+  {
+    "name": "NOS",
+    "language": "nl",
+    "country": "NL",
+    "homepage": "https://nos.nl",
+    "feed": "https://feeds.nos.nl/nosnieuwsalgemeen"
+  },
+  {
+    "name": "NU.nl",
+    "language": "nl",
+    "country": "NL",
+    "homepage": "https://www.nu.nl",
+    "feed": "https://www.nu.nl/rss/Algemeen"
+  },
+  {
+    "name": "Digi24",
+    "language": "ro",
+    "country": "RO",
+    "homepage": "https://www.digi24.ro",
+    "feed": "https://www.digi24.ro/rss"
+  },
+  {
+    "name": "iRozhlas",
+    "language": "cs",
+    "country": "CZ",
+    "homepage": "https://www.irozhlas.cz",
+    "feed": "https://www.irozhlas.cz/rss/irozhlas"
+  },
+  {
+    "name": "Telex",
+    "language": "hu",
+    "country": "HU",
+    "homepage": "https://telex.hu",
+    "feed": "https://telex.hu/rss"
+  },
+  {
+    "name": "SVT",
+    "language": "sv",
+    "country": "SE",
+    "homepage": "https://www.svt.se",
+    "feed": "https://www.svt.se/nyheter/rss.xml"
+  },
+  {
+    "name": "Ynet",
+    "language": "he",
+    "country": "IL",
+    "homepage": "https://www.ynet.co.il",
+    "feed": "https://www.ynet.co.il/Integration/StoryRss2.xml"
+  },
+  {
+    "name": "Haaretz",
+    "language": "he",
+    "country": "IL",
+    "homepage": "https://www.haaretz.co.il",
+    "feed": "https://www.haaretz.co.il/srv/rss---feedly"
+  },
+  {
+    "name": "DR",
+    "language": "da",
+    "country": "DK",
+    "homepage": "https://www.dr.dk",
+    "feed": "https://www.dr.dk/nyheder/service/feeds/allenyheder"
+  },
+  {
+    "name": "Yle",
+    "language": "fi",
+    "country": "FI",
+    "homepage": "https://yle.fi",
+    "feed": "https://yle.fi/rss/uutiset/paauutiset"
+  },
+  {
+    "name": "NRK",
+    "language": "no",
+    "country": "NO",
+    "homepage": "https://www.nrk.no",
+    "feed": "https://www.nrk.no/toppsaker.rss"
+  },
+  {
+    "name": "Дневник (Dnevnik)",
+    "language": "bg",
+    "country": "BG",
+    "homepage": "https://www.dnevnik.bg",
+    "feed": "https://www.dnevnik.bg/rss/"
+  },
+  {
+    "name": "N1",
+    "language": "sr",
+    "country": "RS",
+    "homepage": "https://n1info.rs",
+    "feed": "https://n1info.rs/feed/"
+  },
+  {
+    "name": "VilaWeb",
+    "language": "ca",
+    "country": "ES",
+    "homepage": "https://www.vilaweb.cat",
+    "feed": "https://www.vilaweb.cat/feed/"
+  },
+  {
+    "name": "Report",
+    "language": "az",
+    "country": "AZ",
+    "homepage": "https://report.az",
+    "feed": "https://report.az/rss"
+  }
+]
