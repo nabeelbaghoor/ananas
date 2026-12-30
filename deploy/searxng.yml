@@ -1,0 +1,8 @@
+# What Ananas needs from SearXNG. Everything else keeps its default.
+# https://docs.searxng.org/admin/settings/index.html
+use_default_settings: true
+search:
+  # Ananas reads the JSON answer. Without this line SearXNG refuses with status 403.
+  formats: [html, json]
+server:
+  limiter: false

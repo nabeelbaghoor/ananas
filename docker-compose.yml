@@ -1,0 +1,22 @@
+# Ananas with its own SearXNG, so it can also ask the big web search engines.
+#   docker compose up --build
+# Then open http://localhost:8099
+services:
+  ananas:
+    build: .
+    environment:
+      SEARXNG_URL: http://searxng:8080
+    ports:
+      # Only this computer can reach it. Put a login in front before you open it to others.
+      - "127.0.0.1:8099:8099"
+    depends_on: [searxng]
+    restart: unless-stopped
+
+  searxng:
+    image: searxng/searxng:latest
+    environment:
+      # Change this if anybody except you can reach your SearXNG.
+      SEARXNG_SECRET: ${SEARXNG_SECRET:-only-reachable-inside-this-compose-file}
+    volumes:
+      - ./deploy/searxng.yml:/etc/searxng/settings.yml:ro
+    restart: unless-stopped
