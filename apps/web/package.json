@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "@ananas/core": "*",
-    "@fontsource-variable/bricolage-grotesque": "^5.2.10",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   }
