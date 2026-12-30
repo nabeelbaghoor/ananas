@@ -1,0 +1,66 @@
+name: Checks
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run types
+      - run: npm run check:data
+      - run: npm test
+      - run: npm run build
+
+  # Shows whether the feeds in data/news.json really work, so a newspaper can be added without installing anything.
+  feeds:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
+      - id: changed
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if git diff --quiet "$BASE...HEAD" -- data/news.json scripts; then echo "feeds=no"; else echo "feeds=yes"; fi >> "$GITHUB_OUTPUT"
+      - if: steps.changed.outputs.feeds == 'yes'
+        uses: actions/setup-node@v7
+        with: { node-version: 24, cache: npm }
+      - if: steps.changed.outputs.feeds == 'yes'
+        run: |
+          npm ci
+          npm run -s news | tee feeds.txt
+          { echo '```'; cat feeds.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+
+  self-host:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 2 }
+      - name: Start Ananas and SearXNG
+        run: docker compose up --build --detach --wait --wait-timeout 240 || (docker compose logs; exit 1)
+      - name: The site answers
+        run: curl -fsS http://localhost:8099/ | grep -q Ananas
+      - name: SearXNG answers through Ananas
+        run: |
+          for try in 1 2 3 4 5 6; do
+            curl -fsS "http://localhost:8099/api/searxng?q=tea&language=en" -o answer.json && break
+            sleep 5
+          done
+          jq -e '.results | type == "array"' answer.json
+          jq '.results | length' answer.json

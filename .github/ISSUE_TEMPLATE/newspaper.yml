@@ -1,0 +1,26 @@
+name: Add a newspaper
+description: A newspaper or news site people in your country read
+title: "Newspaper: "
+labels: [newspaper]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in any language.
+  - type: input
+    id: name
+    attributes: { label: Name, description: In its own script. Add the Latin spelling if you can., placeholder: "한겨레 (Hankyoreh)" }
+    validations: { required: true }
+  - type: input
+    id: homepage
+    attributes: { label: Website, placeholder: "https://" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Country and language, placeholder: "South Korea, Korean" }
+    validations: { required: true }
+  - type: input
+    id: feed
+    attributes: { label: RSS feed, description: If you know it. We can look for it too. }
+  - type: textarea
+    id: why
+    attributes: { label: Why this one?, description: "Who reads it? Who owns it? What does it cover that others do not?" }

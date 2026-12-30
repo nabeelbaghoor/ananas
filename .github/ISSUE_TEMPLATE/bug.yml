@@ -1,0 +1,16 @@
+name: Something is broken
+description: The page, the command line tool or the server does not work
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes: { label: What happened? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: How can we make it happen again?, placeholder: "1. Open ...\n2. Press ..." }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Browser and device, placeholder: "Firefox on Android" }

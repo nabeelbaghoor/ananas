@@ -1,0 +1,24 @@
+name: A search that went wrong
+description: Bad results, missing results, results in a strange order
+title: "Search: "
+labels: [search quality]
+body:
+  - type: input
+    id: query
+    attributes: { label: What did you search for? }
+    validations: { required: true }
+  - type: input
+    id: languages
+    attributes: { label: In which languages?, placeholder: "Korean, English, Urdu" }
+  - type: textarea
+    id: got
+    attributes: { label: What did you see? }
+    validations: { required: true }
+  - type: textarea
+    id: wanted
+    attributes: { label: What should have been there?, description: A link to a page that answers it is the best thing you can give us. }
+  - type: checkboxes
+    id: meaning
+    attributes:
+      label: Ranking
+      options: [{ label: '"Rank by meaning" was on' }]

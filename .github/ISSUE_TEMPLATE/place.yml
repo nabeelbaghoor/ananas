@@ -1,0 +1,27 @@
+name: Add a place people use in your country
+description: A marketplace, forum, app store, archive or search engine outsiders do not know
+title: "Place: "
+labels: [place]
+body:
+  - type: markdown
+    attributes:
+      value: You can write in any language.
+  - type: input
+    id: name
+    attributes: { label: Name, placeholder: "크몽 (Kmong)" }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Website, placeholder: "https://" }
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes: { label: Country and language, placeholder: "South Korea, Korean" }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What do people use it for? }
+    validations: { required: true }
+  - type: input
+    id: search
+    attributes: { label: Address of a search, description: "Search for the word test on the site and paste the address here." }
