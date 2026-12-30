@@ -1,0 +1,15 @@
+{
+  "name": "@ananas/core",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Search every language at once. Runs in browsers and Node, with no API keys.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@huggingface/transformers": "^4.4.0"
+  }
+}

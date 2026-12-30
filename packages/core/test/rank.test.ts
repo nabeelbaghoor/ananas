@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest';
+import { type Embedder, MeaningIndex, mergeResults, orderResults, type Result } from '../src/index.ts';
+
+let next = 0;
+function result(part: Partial<Result>): Result {
+  const id = `r${next++}`;
+  const lang = part.lang ?? 'en';
+  return {
+    id,
+    title: id,
+    url: `https://example.com/${id}`,
+    lang,
+    kind: 'web',
+    source: 'test',
+    rank: 0,
+    query: { lang, text: 'q', via: 'original', confidence: 1 },
+    alsoIn: [],
+    score: 0,
+    ...part,
+  };
+}
+
+describe('mergeResults', () => {
+  it('folds the same concept in several languages into one, in the language of the reader', () => {
+    const [only, ...rest] = mergeResults(
+      [
+        result({ lang: 'ko', title: '파인애플', concept: 'Q10817602', rank: 3 }),
+        result({ lang: 'ur', title: 'انناس', concept: 'Q10817602', rank: 0 }),
+        result({ lang: 'ja', title: 'パイナップル', concept: 'Q10817602', rank: 1 }),
+      ],
+      'ur',
+    );
+    expect(rest).toEqual([]);
+    expect(only?.title).toBe('انناس');
+    expect(only?.rank).toBe(0);
+    expect(only?.alsoIn.map((item) => item.lang)).toEqual(['ko', 'ja']);
+  });
+
+  it('keeps different pages apart', () => {
+    expect(mergeResults([result({}), result({})], 'en')).toHaveLength(2);
+  });
+});
+
+describe('orderResults', () => {
+  it('without a model, languages take turns', () => {
+    const results = ['en', 'ko', 'ru'].flatMap((lang) => [0, 1].map((rank) => result({ lang, rank, source: lang })));
+    expect(orderResults(results, ['en', 'ko', 'ru']).map((item) => item.lang)).toEqual(['en', 'ko', 'ru', 'en', 'ko', 'ru']);
+  });
+
+  it('trusts results of a doubtful translation less', () => {
+    const sure = result({ lang: 'en', rank: 1 });
+    const doubtful = result({ lang: 'ko', rank: 0, query: { lang: 'ko', text: 'q', via: 'original', confidence: 0.3 } });
+    expect(orderResults([doubtful, sure], ['ko', 'en'])[0]).toMatchObject({ lang: 'en' });
+  });
+
+  it('with a model, the best meaning wins whatever the language', () => {
+    const junk = Array.from({ length: 5 }, (_, rank) => result({ lang: 'en', rank }));
+    const answer = result({ lang: 'fa', rank: 4 });
+    const ordered = orderResults([...junk, answer], ['en', 'fa'], [0.2, 0.2, 0.2, 0.2, 0.2, 0.9]);
+    expect(ordered[0]?.lang).toBe('fa');
+  });
+
+  it('loses nothing', () => {
+    const results = Array.from({ length: 90 }, (_, i) => result({ lang: i % 2 ? 'en' : 'ar', rank: i }));
+    expect(new Set(orderResults(results, ['en']).map((item) => item.id)).size).toBe(90);
+  });
+});
+
+describe('MeaningIndex', () => {
+  it('asks the model about every text only once', async () => {
+    const asked: string[] = [];
+    const embedder: Embedder = {
+      id: 'fake',
+      embed: async (texts) => {
+        asked.push(...texts);
+        return texts.map((text) => new Float32Array(text.includes('tea') ? [1, 0] : [0, 1]));
+      },
+    };
+    const index = new MeaningIndex(embedder);
+    const results = [result({ title: 'tea' }), result({ title: 'rocks' })];
+    const translations = [{ lang: 'en', text: 'tea', via: 'original', confidence: 1 }];
+    const first = await index.similarities('tea', translations, results);
+    const before = asked.length;
+    await index.similarities('tea', translations, results);
+    expect(first[0]).toBeGreaterThan(first[1] as number);
+    expect(asked).toHaveLength(before);
+  });
+});

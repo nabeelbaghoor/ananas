@@ -1,0 +1,43 @@
+{
+  "name": "ananas",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open source search engine that reads every language.",
+  "license": "MIT",
+  "type": "module",
+  "homepage": "https://nabeelbaghoor.github.io/ananas/",
+  "repository": "github:nabeelbaghoor/ananas",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @ananas/web",
+    "build": "npm run build --workspace @ananas/web",
+    "find": "tsx packages/cli/src/main.ts",
+    "server": "tsx packages/server/src/main.ts",
+    "news": "tsx scripts/build-news.ts",
+    "eval": "tsx eval/run.ts",
+    "check:data": "tsx scripts/check-data.ts",
+    "test": "vitest run",
+    "types": "tsc --noEmit",
+    "lint": "biome check .",
+    "fix": "biome check --write .",
+    "check": "npm run lint && npm run types && npm test && npm run check:data"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fast-xml-parser": "^5.12.2",
+    "tsx": "^4.23.18",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
