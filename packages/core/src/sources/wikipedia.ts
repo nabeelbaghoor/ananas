@@ -8,7 +8,7 @@ interface Page {
   fullurl?: string;
   extract?: string;
   thumbnail?: { source: string };
-  pageprops?: { wikibase_item?: string };
+  pageprops?: { wikibase_item?: string; disambiguation?: string };
 }
 
 export const wikipedia: PerLanguageSource = {
@@ -30,7 +30,7 @@ export const wikipedia: PerLanguageSource = {
       exlimit: 'max',
       exchars: 300,
       inprop: 'url',
-      ppprop: 'wikibase_item',
+      ppprop: 'wikibase_item|disambiguation',
       piprop: 'thumbnail',
       pithumbsize: 160,
       format: 'json',
@@ -39,6 +39,7 @@ export const wikipedia: PerLanguageSource = {
     });
     const data = await ctx.fetchJson<{ query?: { pages?: Page[] } }>(url);
     return (data.query?.pages ?? [])
+      .filter((page) => page.pageprops?.disambiguation === undefined) // A list of everything called "Dream" answers nothing.
       .sort((a, b) => a.index - b.index)
       .map((page) => ({
         title: page.title,

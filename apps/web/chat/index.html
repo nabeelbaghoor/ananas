@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content" />
+    <title>Ananas Chat: ask in your language, get an answer from all of them</title>
+    <meta name="description" content="Ask anything in your language. Ananas reads pages in many languages and writes the answer with its sources, on your own device. Open source, no account, no tracking." />
+    <meta name="theme-color" content="#ffc61a" />
+    <meta name="referrer" content="no-referrer" />
+    <link rel="canonical" href="https://chat.ananas.earth/" />
+    <script>
+      // Chats and the model are kept per address, so everybody should end up at the same one.
+      if (location.hostname === 'ananas.earth') location.replace(`https://chat.ananas.earth/${location.hash}`);
+    </script>
+    <link rel="icon" href="../logo.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/chat/main.tsx"></script>
+  </body>
+</html>

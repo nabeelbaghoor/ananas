@@ -9,11 +9,11 @@ import { SearchBox } from './components/SearchBox.tsx';
 import { WordWall } from './components/WordWall.tsx';
 import { preferredLanguage, TextContext, translator, UI_LANGUAGES } from './i18n.ts';
 import { useMeaning } from './meaning.ts';
+import { CHAT_URL, REPO } from './site.ts';
 import { useAddress } from './state.ts';
 import { useReader } from './useReader.ts';
 import { useSearch } from './useSearch.ts';
 
-const REPO = 'https://github.com/nabeelbaghoor/ananas';
 const KINDS: Kind[] = ['web', 'reference', 'news', 'apps', 'papers', 'code', 'questions', 'books'];
 const EXAMPLES = ['desalination', 'freelance marketplace', 'heat pump', 'calligraphy'];
 const PAGE = 25;
@@ -58,6 +58,14 @@ export function App() {
           <img src="./logo.svg" alt="" width="34" height="34" />
           <span>Ananas</span>
         </a>
+        {home && (
+          <nav className="doors">
+            <a href="./" aria-current="page" onClick={goHome}>
+              {t('search')}
+            </a>
+            <a href={CHAT_URL}>{t('chat')}</a>
+          </nav>
+        )}
         {!home && <SearchBox query={address.query} busy={busy} onSearch={go} onStop={stop} />}
         <label className="reader">
           <span>{t('readIn')}</span>
@@ -130,6 +138,9 @@ export function App() {
                     : t(meaning.state.status === 'on' ? 'meaningOn' : 'meaning')}
                 </button>
               </div>
+              <p className="hint">
+                <a href={`${CHAT_URL}#${new URLSearchParams({ q: address.query, in: address.languages.join(',') })}`}>{t('chatInstead')}</a>
+              </p>
               {meaning.state.status === 'off' && results.length > 0 && <p className="hint">{t('meaningWhy')}</p>}
               {meaning.state.status === 'failed' && <p className="hint">{t('meaningFailed')}</p>}
               {missingPacks.length > 0 && (
