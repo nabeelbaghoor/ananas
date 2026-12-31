@@ -1,5 +1,5 @@
 /// <reference lib="webworker" />
-import { createEmbedder } from '@ananas/core';
+import { createEmbedder, needsPlainEngine } from '@ananas/core';
 
 /** The model runs here, away from the page, so typing and scrolling stay smooth. */
 export type ToWorker = { id: number; type: 'load' } | { id: number; type: 'embed'; texts: string[] };
@@ -12,11 +12,16 @@ export type FromWorker =
 const post = (message: FromWorker) => self.postMessage(message);
 let embedder: ReturnType<typeof createEmbedder> | undefined;
 
+async function start(device: 'webgpu' | 'wasm', plainEngine = false) {
+  const model = await createEmbedder({ device, plainEngine, onProgress: (share) => post({ type: 'progress', share }) });
+  // Some graphics chips load the model and then cannot run it. Better to find out now.
+  await model.embed(['ananas']);
+  return model;
+}
+
 function load() {
-  embedder ??= createEmbedder({
-    device: 'gpu' in navigator ? 'webgpu' : 'wasm',
-    onProgress: (share) => post({ type: 'progress', share }),
-  }).catch(() => createEmbedder({ device: 'wasm', onProgress: (share) => post({ type: 'progress', share }) }));
+  if (needsPlainEngine(navigator.userAgent)) embedder ??= start('wasm', true);
+  else embedder ??= 'gpu' in navigator ? start('webgpu').catch(() => start('wasm')) : start('wasm');
   return embedder;
 }
 

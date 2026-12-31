@@ -12,13 +12,30 @@ export interface EmbedderOptions {
   /** Which version of the model file to use. The default model only needs the default. */
   dtype?: 'fp32' | 'fp16' | 'q8' | 'q4';
   device?: 'wasm' | 'webgpu' | 'cpu';
+  /** Run the model on the engine without WebGPU. It is half the size. See needsPlainEngine. */
+  plainEngine?: boolean;
   /** 0 to 1 while the model downloads. */
   onProgress?: (share: number) => void;
 }
 
+/**
+ * Safari, and every browser on an iPhone, needs a third less memory with the plain engine and ranks
+ * just as fast. With the WebGPU one the page grows to 1.5 GB, and a phone closes it.
+ * https://bugs.webkit.org/show_bug.cgi?id=304810
+ *
+ * Chrome says "AppleWebKit" too, but on an iPhone it calls itself CriOS.
+ */
+export const needsPlainEngine = (userAgent: string) => /AppleWebKit\//.test(userAgent) && !/Chrome\//.test(userAgent);
+
 /** The library is only loaded when somebody asks for ranking by meaning. */
 export async function createEmbedder(options: EmbedderOptions = {}): Promise<Embedder> {
-  const { pipeline } = await import('@huggingface/transformers');
+  const { env, pipeline } = await import('@huggingface/transformers');
+  // The library picks the plain engine for some versions of Safari itself, but it cannot recognise Safari inside a worker.
+  const engine = env.backends.onnx.wasm?.wasmPaths as { mjs: string; wasm: string } | undefined;
+  if (options.plainEngine && engine) {
+    engine.mjs = engine.mjs.replace('.asyncify', '');
+    engine.wasm = engine.wasm.replace('.asyncify', '');
+  }
   const id = options.model ?? DEFAULT_MODEL;
   const extract = await pipeline('feature-extraction', id, {
     dtype: options.dtype ?? 'fp32', // For this model "fp32" is the compact file: the vocabulary inside it is already int8.
