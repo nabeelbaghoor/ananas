@@ -12,9 +12,9 @@ export function mergeResults(results: Result[], readerLang: LangCode): Result[] 
   for (const result of results) {
     const page = `url:${canonicalUrl(result.url)}`;
     const concept = result.concept ? `${result.source}:${result.concept}` : undefined;
-    // The same long title twice in one source is a repost, not a second answer.
+    // The same whole sentence twice in one source is a repost, not a second answer.
     const words = fold(result.title);
-    const title = words.length > 20 ? `title:${result.source}:${words}` : undefined;
+    const title = words.length > 20 || words.split(' ').length > 3 ? `title:${result.source}:${words}` : undefined;
     const names = [page, concept, title].filter((name) => name !== undefined);
     const key = names.map((name) => keyOf.get(name)).find((known) => known !== undefined) ?? concept ?? page;
     for (const name of names) keyOf.set(name, key);

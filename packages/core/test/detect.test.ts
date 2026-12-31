@@ -61,6 +61,28 @@ describe('detectLanguage', () => {
     expect(detectLanguage(text)).toBe(lang);
   });
 
+  it.each([
+    ['Warum träumen wir', 'de'],
+    ['Wann pflanzt man Tomaten', 'de'],
+    ['Pourquoi rêvons-nous ? Que disent nos rêves ?', 'fr'],
+    ['Quand planter les tomates', 'fr'],
+    ['Perché sogniamo', 'it'],
+    ['Neden rüya görürüz', 'tr'],
+    ['Mengapa kita bermimpi', 'id'],
+    ['Dlaczego śnimy', 'pl'],
+    ['Miksi näemme unia', 'fi'],
+    ['why do we dream', 'en'],
+    ['iron man', 'en'],
+    ['kim kardashian', 'en'],
+    ['when harry met sally', 'en'],
+  ])('reads the short question %s as %s', (text, lang) => {
+    expect(detectLanguage(text)).toBe(lang);
+  });
+
+  it('sees English in a list that should be German', () => {
+    expect(detectLanguage('The intensive care diary-a communication tool', 'de')).toBe('en');
+  });
+
   it('does not learn a language from a web address', () => {
     expect(detectLanguage('Ask HN: what is this? https://example.com/como-que-para-uma')).toBe('en');
   });

@@ -28,7 +28,8 @@ export const github: BatchSource = {
       unique.reduce((sum, query) => sum + query.limit, 0),
     );
     const url = withParams('https://api.github.com/search/repositories', {
-      q: unique.map((query) => `"${query.text.replaceAll('"', ' ')}"`).join(' OR '),
+      // Without a few stars it is mostly homework, empty projects and advertising.
+      q: `${unique.map((query) => `"${query.text.replaceAll('"', ' ')}"`).join(' OR ')} stars:>2`,
       per_page: limit,
     });
     const data = await ctx.fetchJson<{ items: Repo[] }>(url, { headers: { accept: 'application/vnd.github+json' } });

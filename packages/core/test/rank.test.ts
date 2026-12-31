@@ -36,6 +36,11 @@ describe('mergeResults', () => {
     expect(only?.alsoIn.map((item) => item.lang)).toEqual(['ko', 'ja']);
   });
 
+  it('folds a question that was posted twice in one place', () => {
+    const post = { title: 'Why is the sky blue?', source: 'hacker-news' };
+    expect(mergeResults([result(post), result(post), result({ ...post, source: 'web' })], 'en')).toHaveLength(2);
+  });
+
   it('keeps different pages apart', () => {
     expect(mergeResults([result({}), result({})], 'en')).toHaveLength(2);
   });
@@ -62,6 +67,35 @@ describe('orderResults', () => {
     const top = orderResults([...english, ...others], ['en', 'de', 'ko', 'es']).slice(0, 6);
     expect(new Set(top.map((item) => item.lang))).toEqual(new Set(['en', 'de', 'ko', 'es']));
     expect(top[0]?.lang).toBe('en');
+  });
+
+  describe('without a model', () => {
+    const soap = {
+      en: { lang: 'en', text: 'how to make soap', via: 'original', confidence: 1 },
+      de: { lang: 'de', text: 'Wie man Seife herstellt', via: 'mymemory', confidence: 0.72 },
+    };
+
+    it('puts an answer before what a source returns when it has none', () => {
+      const ordered = orderResults(
+        [
+          result({ title: 'Tyler Perry', source: 'wikipedia', query: soap.en }),
+          result({ title: 'Ice cream maker apologises', source: 'news', query: soap.en }),
+          result({ title: 'Seife selber machen', lang: 'de', source: 'web', rank: 8, query: soap.de }),
+        ],
+        ['en', 'de'],
+      );
+      expect(ordered[0]?.title).toBe('Seife selber machen');
+    });
+
+    it('trusts a source where most results fit more than one lucky hit', () => {
+      const code = ['Soap client in PHP', 'Undefined is not a function', 'How to exit vim', 'Center a div'].map((title, rank) =>
+        result({ title, rank, source: 'code', query: soap.en }),
+      );
+      const books = ['Soap for beginners', 'Natural soap', 'The soap book'].map((title, rank) =>
+        result({ title, rank, source: 'books', query: soap.en }),
+      );
+      expect(orderResults([...code, ...books], ['en'])[0]?.source).toBe('books');
+    });
   });
 
   it('with a model, the best meaning wins whatever the language', () => {
