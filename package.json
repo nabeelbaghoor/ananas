@@ -5,7 +5,7 @@
   "description": "An open source search engine that reads every language.",
   "license": "MIT",
   "type": "module",
-  "homepage": "https://nabeelbaghoor.github.io/ananas/",
+  "homepage": "https://ananas.earth/",
   "repository": "github:nabeelbaghoor/ananas",
   "engines": {
     "node": ">=22.12"

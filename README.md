@@ -1,9 +1,9 @@
 <p align="center">
-  <a href="https://nabeelbaghoor.github.io/ananas/"><img src="docs/images/card.png" alt="Ananas: search every language at once" width="820"></a>
+  <a href="https://ananas.earth/"><img src="docs/images/card.png" alt="Ananas: search every language at once" width="820"></a>
 </p>
 
 <p align="center">
-  <a href="https://nabeelbaghoor.github.io/ananas/"><b>Try it in your browser</b></a> ·
+  <a href="https://ananas.earth/"><b>Try it in your browser</b></a> ·
   <a href="STORY.md">Why I built it</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
   <a href="CONTRIBUTING.md">Help build it</a> ·
@@ -34,7 +34,7 @@ Ananas translates your query, asks every language at the same time, and sorts al
 
 ## Try it
 
-**In the browser:** [nabeelbaghoor.github.io/ananas](https://nabeelbaghoor.github.io/ananas/)
+**In the browser:** [ananas.earth](https://ananas.earth/)
 
 **In the terminal** (Node 22 or newer):
 
