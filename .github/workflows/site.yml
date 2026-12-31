@@ -27,7 +27,7 @@ jobs:
         with: { node-version: 24, cache: npm }
       - run: npm ci
       - name: Read the newspapers
-        run: npm run -s news -- --previous https://nabeelbaghoor.github.io/ananas/news.json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: npm run -s news -- --previous https://ananas.earth/news.json | tee -a "$GITHUB_STEP_SUMMARY"
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5
         with: { path: apps/web/dist }

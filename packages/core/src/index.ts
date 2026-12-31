@@ -15,4 +15,4 @@ export { wikipediaTranslator } from './translate/wikipedia.ts';
 export type * from './types.ts';
 
 /** Where the public site lives. The command line tool reads the news index from here. */
-export const SITE_URL = 'https://nabeelbaghoor.github.io/ananas/';
+export const SITE_URL = 'https://ananas.earth/';
