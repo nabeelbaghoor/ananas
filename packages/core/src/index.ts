@@ -1,7 +1,7 @@
 export { detectLanguage } from './detect.ts';
 export { createContext, HttpError, withParams } from './http.ts';
 export * from './languages.ts';
-export { createEmbedder, DEFAULT_MODEL, type EmbedderOptions, MeaningIndex, similarity } from './rank/embed.ts';
+export { createEmbedder, DEFAULT_MODEL, type EmbedderOptions, MeaningIndex, needsPlainEngine, similarity } from './rank/embed.ts';
 export { mergeResults } from './rank/merge.ts';
 export { balance, listScore, orderResults } from './rank/order.ts';
 export { DEFAULT_TRANSLATORS, search, toResults } from './search.ts';

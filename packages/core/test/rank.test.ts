@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Embedder, MeaningIndex, mergeResults, orderResults, type Result } from '../src/index.ts';
+import { type Embedder, MeaningIndex, mergeResults, needsPlainEngine, orderResults, type Result } from '../src/index.ts';
 
 let next = 0;
 function result(part: Partial<Result>): Result {
@@ -129,5 +129,26 @@ describe('MeaningIndex', () => {
     await index.similarities('tea', translations, results);
     expect(first[0]).toBeGreaterThan(first[1] as number);
     expect(asked).toHaveLength(before);
+  });
+});
+
+describe('needsPlainEngine', () => {
+  const iPhone = 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_7 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko)';
+  const android = 'Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko)';
+
+  it.each([
+    ['Safari on an iPhone', `${iPhone} Version/27.0 Mobile/15E148 Safari/604.1`, true],
+    ['Chrome on an iPhone', `${iPhone} CriOS/143.0.0.0 Mobile/15E148 Safari/604.1`, true],
+    ['Firefox on an iPhone', `${iPhone} FxiOS/146.0 Mobile/15E148 Safari/605.1.15`, true],
+    [
+      'Safari on a Mac',
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.0 Safari/605.1.15',
+      true,
+    ],
+    ['Chrome on Android', `${android} Chrome/143.0.0.0 Mobile Safari/537.36`, false],
+    ['Samsung Internet', `${android} SamsungBrowser/29.0 Chrome/136.0.0.0 Mobile Safari/537.36`, false],
+    ['Firefox on Android', 'Mozilla/5.0 (Android 15; Mobile; rv:146.0) Gecko/146.0 Firefox/146.0', false],
+  ])('%s', (_name, userAgent, plain) => {
+    expect(needsPlainEngine(userAgent)).toBe(plain);
   });
 });
