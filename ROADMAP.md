@@ -25,6 +25,15 @@ The rule for everything here: it has to work without an account, without a key a
 - [ ] **Understand names.** "Turkey" the bird and "Turkey" the country are different words almost everywhere else.
 - [ ] **Say why** a result is where it is.
 
+## 0.5: A better chat
+
+[chat.ananas.earth](https://chat.ananas.earth/) answers questions with a small model on your own computer.
+
+- [ ] **A test for answers.** Real questions in many languages, and a way to say whether the answer is right and the sources fit.
+- [ ] **Good answers in more languages.** Urdu, Bengali, Swahili and many others need a better model, or a better way to use this one.
+- [ ] **Answers on phones**, as soon as a model is small enough and good enough.
+- [ ] **Read more than Wikipedia.** Of other pages the chat only sees the few sentences that the source sends.
+
 ## 1.0: Your default search
 
 - [ ] A browser extension that adds other languages to the search engine you already use.

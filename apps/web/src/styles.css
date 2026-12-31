@@ -87,6 +87,25 @@ button:disabled {
   text-decoration: none;
   font: 700 22px / 1 var(--display);
 }
+.doors {
+  display: flex;
+  gap: 18px;
+  margin-inline-start: 6px;
+}
+.doors a {
+  color: var(--soft);
+  text-decoration: none;
+  padding-block: 4px;
+  border-block-end: 3px solid transparent;
+}
+.doors a:hover {
+  color: var(--ink);
+}
+.doors a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  border-color: var(--pine);
+}
 .reader {
   margin-inline-start: auto;
   display: flex;
@@ -554,6 +573,21 @@ footer a + a {
   }
   .stamp {
     min-width: 128px;
+  }
+}
+@media (max-width: 560px) {
+  .top .doors + .reader {
+    min-width: 0;
+  }
+  .top .doors + .reader span {
+    display: none;
+  }
+  .top .doors + .reader select {
+    width: 100%;
+    max-width: 7rem;
+  }
+  .top.home {
+    gap: 14px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

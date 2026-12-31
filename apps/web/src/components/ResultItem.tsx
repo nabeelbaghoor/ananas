@@ -5,7 +5,7 @@ import type { Readable } from '../useReader.ts';
 const sourceNames = new Map(SOURCES.map((source) => [source.id, source.name]));
 
 /** Opens the page through Google Translate. Nothing is sent there until somebody presses the link. */
-const translatedPage = (url: string, reader: string) =>
+export const translatedPage = (url: string, reader: string) =>
   `https://translate.google.com/translate?sl=auto&tl=${reader}&u=${encodeURIComponent(url)}`;
 
 const address = (url: string) => {

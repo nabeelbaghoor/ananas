@@ -4,13 +4,13 @@
 packages/core     The search engine. Plain TypeScript, runs in browsers and in Node.
 packages/cli      npm run find
 packages/server   Optional. Serves the site and passes searches on to your own SearXNG.
-apps/web          The website. React, static files only.
+apps/web          The website: the search and the chat. React, static files only.
 data              Newspapers and local places. Meant to be edited by everybody.
 scripts           Builds the news index, checks the data files.
 eval              The ranking benchmark.
 ```
 
-`search()` in [packages/core/src/search.ts](../packages/core/src/search.ts) is the whole thing in one function. Start reading there.
+`search()` in [packages/core/src/search.ts](../packages/core/src/search.ts) is the whole search in one function. Start reading there. The chat is `ask()` in [packages/core/src/ask/ask.ts](../packages/core/src/ask/ask.ts), and it uses the search.
 
 ## 1. Translate the query
 
@@ -45,6 +45,22 @@ The numbers behind these choices are in [eval/README.md](../eval/README.md).
 
 Titles are translated for reading, in the browser if it can, and the original is always shown with them. Results are never presented as if they had been written in your language.
 
+## The chat
+
+A small language model knows a little about everything and is wrong a lot. So it does not have to know the answer. It has to read.
+
+1. **Work out what to look up.** The model turns the question into an article title and a few search words, both in English, because that is the language small models are best at. "And in Korea?" becomes a full question again. A greeting or a poem is not looked up.
+2. **Search** in every language you picked, with `search()`. What Wikipedia cannot translate, the model does.
+3. **Read.** The article about the thing itself is opened in several languages, together with the other good ones. Every paragraph is compared with the question by meaning, and the best paragraphs of six pages stay. A page in a language that is there already, or about the same thing, has to be a bit better than the next one.
+4. **Write.** The model gets those paragraphs, whatever language they are in, and writes in the language of the question.
+5. **Show where it comes from.** Small models forget to name their sources, or make them up. So the model does not get to do it. Each sentence is compared with every paragraph it was given, by meaning and by the numbers in it, and gets the number of the page that says the same. A sentence without a number is something the model said by itself.
+
+The writer is [Qwen 3.5 with 2 billion parameters](https://huggingface.co/onnx-community/Qwen3.5-2B-ONNX-OPT) (Apache 2.0). It runs on the graphics chip through WebGPU, in a worker. Its next smaller sibling is half the download, and it translated "dream" into Arabic as "eat". It is good in the big languages and weak in others: its Urdu is poor. A better small model is the easiest way to make the chat better, and it is one line in [models.ts](../apps/web/src/chat/models.ts).
+
+Phones, and computers without WebGPU, do not write. They look the question up by its important words and show the paragraphs themselves, found by meaning if you download the ranking model (130 MB).
+
+The page is `apps/web/chat/index.html`, published at `ananas.earth/chat/`. GitHub Pages gives each repository one address, so [nabeelbaghoor/ananas-chat](https://github.com/nabeelbaghoor/ananas-chat) holds a tiny page for `chat.ananas.earth` that runs the code from there. It never has to be updated.
+
 ## News
 
 Newspapers do not allow web pages to read their feeds directly. So a GitHub Action reads all feeds in `data/news.json` every few hours and publishes one small file with titles, links and short summaries. Your browser downloads that file and searches it locally.
@@ -58,8 +74,8 @@ There is no Ananas server, no cookie and no analytics. The search itself is a li
 | Wikipedia, MyMemory                                                   | The query, to translate it. MyMemory is only asked when Wikipedia and your browser do not know.               |
 | The sources in the [README](../README.md#where-the-results-come-from) | The translated query                                                                                          |
 | MyMemory                                                              | The titles of the first few results in other languages, if your browser cannot translate them itself          |
-| Hugging Face                                                          | A model download, if you turn on ranking by meaning. Not your queries.                                        |
+| Hugging Face                                                          | A model download, if you turn on ranking by meaning or get the model for the chat. Not your queries.          |
 | GitHub Pages                                                          | The visit to the website. Not your queries: they are after the `#` in the address, which browsers never send. |
 | Google Translate                                                      | Only when you press "Read in ..." on a result                                                                 |
 
-Ranking by meaning and the news search happen on your device.
+Ranking by meaning and the news search happen on your device. So does the chat: your questions, the answers and the conversation stay in your browser, and the others only see the few words that are looked up. Without the model those are the important words of your question.

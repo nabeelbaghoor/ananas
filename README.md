@@ -4,6 +4,7 @@
 
 <p align="center">
   <a href="https://ananas.earth/"><b>Try it in your browser</b></a> ·
+  <a href="https://chat.ananas.earth/"><b>Chat with it</b></a> ·
   <a href="STORY.md">Why I built it</a> ·
   <a href="ROADMAP.md">Roadmap</a> ·
   <a href="CONTRIBUTING.md">Help build it</a> ·
@@ -22,6 +23,14 @@ Ananas translates your query, asks every language at the same time, and sorts al
 
 ![Searching for desalination. The results mix English, Russian, Japanese, Spanish and Hebrew pages in one list, with links into local search engines on the side.](docs/images/search.jpg)
 
+## Or just ask
+
+[chat.ananas.earth](https://chat.ananas.earth/) is the same thing as a conversation. You ask in your language. It looks the question up in all the others, reads the best pages and writes the answer in yours, with a number behind every statement that a page supports, so you can check it.
+
+![The question Why is Mount Fuji sacred, looked up in ten languages. The answer carries the numbers and languages of its sources, and the list below it has pages in French, English, Spanish, Chinese and Arabic.](docs/images/chat.jpg)
+
+The language model runs on your own computer. You download it once (1.5 GB), and after that there is no account, no key and no limit, and nobody reads along. It is a small model, so it is wrong more often than the big ones that run in data centers. That is what the numbers are for. A phone cannot run it and shows you the best passages instead.
+
 ## What it does
 
 - **One search, up to 15 languages at a time, one list.** Not one tab per language.
@@ -34,7 +43,7 @@ Ananas translates your query, asks every language at the same time, and sorts al
 
 ## Try it
 
-**In the browser:** [ananas.earth](https://ananas.earth/)
+**In the browser:** [ananas.earth](https://ananas.earth/) to search, [chat.ananas.earth](https://chat.ananas.earth/) to ask
 
 **In the terminal** (Node 22 or newer):
 
@@ -116,6 +125,6 @@ There is a lot of room in this table. [Here is how to get into it.](CONTRIBUTING
 
 ## Thanks
 
-Ananas stands on work that others gave away: [Mwmbl](https://github.com/mwmbl/mwmbl), [Wikipedia and Wikidata](https://www.wikimedia.org), [MyMemory](https://mymemory.translated.net), the [Bekko](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) embedding model, [Transformers.js](https://github.com/huggingface/transformers.js), [SearXNG](https://github.com/searxng/searxng) and every source in the table above.
+Ananas stands on work that others gave away: [Mwmbl](https://github.com/mwmbl/mwmbl), [Wikipedia and Wikidata](https://www.wikimedia.org), [MyMemory](https://mymemory.translated.net), the [Bekko](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m) embedding model, [Qwen](https://huggingface.co/Qwen), which writes the answers in the chat, [Transformers.js](https://github.com/huggingface/transformers.js), [SearXNG](https://github.com/searxng/searxng) and every source in the table above.
 
 [MIT licence](LICENSE). The benchmark texts come from Wikipedia and are under CC BY-SA 4.0.
