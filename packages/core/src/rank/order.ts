@@ -18,8 +18,14 @@ export function listScore(result: Pick<Result, 'rank' | 'query'>): number {
 const LIST_WEIGHT = 0.06;
 /** Several languages pointing at the same thing is a good sign. */
 const AGREEMENT = { meaning: 0.004, lists: 0.04 };
-/** What each earlier result in the same language, or from the same source, costs the next one. */
-const REPEAT = { meaning: 0.05, lists: 0.05 };
+/**
+ * What each earlier result in the same language, or from the same source, costs the next one.
+ *
+ * Without a model a language costs more. English is asked in more sources than any other language
+ * and needs no translation, so with a low cost it takes the whole first page, and nothing we know
+ * at that point says that it is better.
+ */
+const REPEAT = { meaning: { lang: 0.05, source: 0.05 }, lists: { lang: 0.15, source: 0.05 } };
 
 /**
  * Best results first, whatever language they are in.
@@ -46,7 +52,7 @@ export function orderResults(results: Result[], languages: LangCode[], similarit
  * same source slightly less attractive, so a clearly better result still wins, and equally good
  * ones take turns. Only the first page is balanced; after that the order is the plain score.
  */
-export function balance(sorted: Result[], cost: number, page = 40): Result[] {
+export function balance(sorted: Result[], cost: { lang: number; source: number }, page = 40): Result[] {
   const waiting = [...sorted];
   const picked: Result[] = [];
   const count = new Map<string, number>();
@@ -57,7 +63,7 @@ export function balance(sorted: Result[], cost: number, page = 40): Result[] {
     for (let i = 0; i < waiting.length; i++) {
       const item = waiting[i] as Result;
       if (item.score <= bestValue) break; // Sorted, and the cost is never negative: nothing better can follow.
-      const value = item.score - cost * (seen(`lang:${item.lang}`) + seen(`source:${item.source}`));
+      const value = item.score - cost.lang * seen(`lang:${item.lang}`) - cost.source * seen(`source:${item.source}`);
       if (value > bestValue) [best, bestValue] = [i, value];
     }
     const [next] = waiting.splice(best, 1) as [Result];

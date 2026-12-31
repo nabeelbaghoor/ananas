@@ -38,6 +38,7 @@ export const stackOverflow: PerLanguageSource = {
     const data = await ctx.fetchJson<{ items: Question[] }>(url);
     return data.items.map((item) => ({
       title: plainText(item.title),
+      lang,
       url: item.link,
       snippet: item.tags.join(' · '),
       date: new Date(item.creation_date * 1000).toISOString(),

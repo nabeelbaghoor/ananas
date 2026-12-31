@@ -23,6 +23,7 @@ export const qiita: PerLanguageSource = {
     const data = await ctx.fetchJson<Post[]>(url);
     return data.map((post) => ({
       title: post.title,
+      lang: 'ja',
       url: post.url,
       snippet: shorten(plainText(post.rendered_body.slice(0, 1500))),
       date: post.created_at,

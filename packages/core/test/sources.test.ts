@@ -30,4 +30,20 @@ describe('sources', () => {
     expect(asked).toBe('地震 language:jpn');
     expect(book?.url).toBe('https://openlibrary.org/works/OL1W');
   });
+
+  it('do not read a language from the names of authors', async () => {
+    const answer = (body: unknown) => createContext({ fetch: (async () => Response.json(body)) as unknown as typeof fetch });
+    const title = 'Utility over novelty: what drives the purchase of an e-scooter';
+    const authorString = 'Kırçova İ, Sağlam MH, Enginkaya E, Konuk A.';
+    const [paper] = await source('europe-pmc').search(
+      { text: 'scooter', lang: 'de', limit: 3 },
+      answer({ resultList: { result: [{ title, authorString, source: 'MED', id: '1' }] } }),
+    );
+    expect(paper?.lang).toBe('en');
+    const [book] = await source('open-library').search(
+      { text: 'Istanbul', lang: 'es', limit: 3 },
+      answer({ docs: [{ key: '/works/OL2W', title: 'Estambul: ciudad y recuerdos', author_name: ['Ayşe Çağlar'] }] }),
+    );
+    expect(book?.lang).toBe('es');
+  });
 });

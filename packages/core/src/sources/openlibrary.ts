@@ -1,3 +1,4 @@
+import { detectLanguage } from '../detect.ts';
 import { withParams } from '../http.ts';
 import type { LangCode, PerLanguageSource } from '../types.ts';
 
@@ -70,6 +71,7 @@ export const openLibrary: PerLanguageSource = {
     const data = await ctx.fetchJson<{ docs: Book[] }>(url);
     return data.docs.map((book) => ({
       title: book.title,
+      lang: detectLanguage(book.title, lang),
       url: `https://openlibrary.org${book.key}`,
       snippet: book.author_name?.slice(0, 3).join(', '),
       date: book.first_publish_year?.toString(),
