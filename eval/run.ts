@@ -63,6 +63,7 @@ const byScore = (results: Result[], scores: number[]) =>
 type Method = (results: Result[], query: string, translations: Translation[]) => Promise<Result[]>;
 const METHODS: Record<string, Method> = {
   'Taking turns by language (Translately, 2024)': async (results) => takeTurns(results),
+  'Without a model (what Ananas does until ranking by meaning is on)': async (results) => orderResults(results, data.languages),
   'Meaning, original query only': async (results, query) => byScore(results, await meaning.similarities(query, [], results)),
   'Meaning, original and translated query': async (results, query, translations) =>
     byScore(results, await meaning.similarities(query, translations, results)),

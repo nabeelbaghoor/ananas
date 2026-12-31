@@ -1,3 +1,4 @@
+import { detectLanguage } from '../detect.ts';
 import { withParams } from '../http.ts';
 import { plainText, shorten } from '../text.ts';
 import type { LangCode, PerLanguageSource } from '../types.ts';
@@ -88,6 +89,7 @@ export const europePmc: PerLanguageSource = {
     const data = await ctx.fetchJson<{ resultList: { result: Paper[] } }>(url);
     return data.resultList.result.map((paper) => ({
       title: plainText(paper.title).replace(/^\[(.*)\]\.?$/, '$1'),
+      lang: detectLanguage(plainText(paper.title), lang),
       url: paper.doi ? `https://doi.org/${paper.doi}` : `https://europepmc.org/article/${paper.source}/${paper.id}`,
       snippet: shorten(paper.authorString ?? '', 140),
       date: paper.pubYear,

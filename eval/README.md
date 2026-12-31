@@ -21,11 +21,14 @@ Three situations:
 | nDCG@10                                                      | Easy      | Hard      | Lopsided  |
 | ------------------------------------------------------------ | --------- | --------- | --------- |
 | Taking turns (Translately, 2024)                             | 0.979     | 0.515     | 0.512     |
+| Without a model (Ananas until ranking by meaning is on)      | 0.980     | 0.661     | 0.655     |
 | Meaning, compared with the original query only               | 0.948     | 0.934     | 0.931     |
 | Meaning, compared with the original and the translated query | 1.000     | 0.967     | 0.962     |
 | **The same, with turns for equally good results (Ananas)**   | **1.000** | **0.964** | **0.958** |
 
 The last step costs a little on paper. We keep it, because a first page with ten equally good English results is exactly what this project is against.
+
+Without a model, the first page depends on how much each repeated language costs. With a cost of 0.05 instead of 0.15 the same row is 0.846, 0.598 and 0.593, and in real searches English filled the first seven places, because it has the most sources and needs no translation.
 
 Models, compared with the original query only: Bekko a8m 0.916, MiniLM-L12 multilingual 0.828, E5 small multilingual 0.776.
 

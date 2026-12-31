@@ -53,6 +53,17 @@ describe('orderResults', () => {
     expect(orderResults([doubtful, sure], ['ko', 'en'])[0]).toMatchObject({ lang: 'en' });
   });
 
+  it('without a model, a language with many sources does not fill the page', () => {
+    // English is asked in seven sources, and nobody had to translate the query.
+    const english = Array.from({ length: 7 }, (_, i) => result({ lang: 'en', source: `source ${i}` }));
+    const others = ['de', 'ko', 'es'].map((lang) =>
+      result({ lang, source: 'wikipedia', query: { lang, text: 'q', via: 'mymemory', confidence: 0.75 } }),
+    );
+    const top = orderResults([...english, ...others], ['en', 'de', 'ko', 'es']).slice(0, 6);
+    expect(new Set(top.map((item) => item.lang))).toEqual(new Set(['en', 'de', 'ko', 'es']));
+    expect(top[0]?.lang).toBe('en');
+  });
+
   it('with a model, the best meaning wins whatever the language', () => {
     const junk = Array.from({ length: 5 }, (_, rank) => result({ lang: 'en', rank }));
     const answer = result({ lang: 'fa', rank: 4 });

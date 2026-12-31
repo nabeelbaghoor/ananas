@@ -19,7 +19,10 @@ export interface RawResult {
   title: string;
   url: string;
   snippet?: string;
-  /** Leave empty to use the language that was searched. */
+  /**
+   * The language the title is in, when the source is sure. Leave empty to have it read from the
+   * title and snippet, but not when the snippet is a list of names or tags: those say nothing.
+   */
   lang?: LangCode;
   /** ISO 3166-1 alpha-2, when the source knows it. */
   country?: string;

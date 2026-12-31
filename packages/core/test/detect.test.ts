@@ -34,6 +34,33 @@ describe('detectLanguage', () => {
     expect(detectLanguage('12345', 'fr')).toBe('fr');
   });
 
+  it.each([
+    // The first two came up in one real search and were labelled Polish and Romanian.
+    ['Update on looking for a cheap escooter that can go 10+ miles! Hi everyone! Few months ago I asked about finding a good one', 'en'],
+    ["Electric Scooter Falls: The 2023-2024 Experience in the Clinical Emergency Children's Hospital in Galați.", 'en'],
+    ['Der Präsident von Polen, Wałęsa, ist mit dem Zug nach Łódź gefahren', 'de'],
+  ])('is not fooled by a foreign name in %s', (text, lang) => {
+    for (const hint of ['en', 'de', 'ko', 'es']) expect(detectLanguage(text, hint)).toBe(lang);
+  });
+
+  it.each([
+    ['Personen skal ha falt fire meter og ble kjørt til sykehus', 'no'],
+    ['Han blev kørt på hospitalet efter ulykken', 'da'],
+    ['Myös hallitus on sitä mieltä, että laki ei ole valmis', 'fi'],
+    ['A kormány szerint nem is volt más megoldás', 'hu'],
+    ['El govern de Catalunya no ha dit res dels pressupostos amb els sindicats', 'ca'],
+    // Every common word in these is also Catalan or Portuguese.
+    ['La naturaleza del capitalismo', 'es'],
+    ['El doloroso testimonio de la esposa del arquero, la única sobreviviente de la familia', 'es'],
+    ['Pemerintah akan membuka jalan itu untuk warga', 'id'],
+    ['Правителството обяви нов бюджет за България', 'bg'],
+    ['българска', 'bg'],
+    ['объект', 'ru'],
+    ['łódź', 'pl'],
+  ])('reads %s as %s without a hint', (text, lang) => {
+    expect(detectLanguage(text)).toBe(lang);
+  });
+
   it('does not learn a language from a web address', () => {
     expect(detectLanguage('Ask HN: what is this? https://example.com/como-que-para-uma')).toBe('en');
   });
