@@ -33,7 +33,7 @@ The same page found twice becomes one result. So does the same concept in severa
 
 ## 4. Rank
 
-**Without the model**, each source's own order counts, weighted by how much we trust the translation.
+**Without the model**, we compare words. Every result is compared with the question in its own language: a German page with the German translation, a Japanese page with the Japanese one. Small words such as "how", "why" and "make" do not count, endings may differ (dream, dreaming), and a word in the title counts more than one in the text. Results that share no important word with the question go to the end. A source where most results fit is trusted more than one with a single lucky hit. Each source's own order settles the rest. The code is in [words.ts](../packages/core/src/rank/words.ts), and the lists of small words are the easiest place to improve it for your language.
 
 **With the model**, a small multilingual embedding model ([Bekko a8m](https://huggingface.co/hotchpotch/bekko-embedding-v1-a8m), MIT) turns the query and every result into a vector. Texts that mean the same thing are close together, whatever language they are in. We compare each result with two versions of the query, the one you typed and its translation into the language of the result, and take the average. That is more reliable than either one, and a wrong translation cannot do much harm.
 

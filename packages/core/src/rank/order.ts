@@ -1,12 +1,13 @@
 import type { LangCode, Result } from '../types.ts';
+import { Questions, wordMatch } from './words.ts';
 
 /**
- * Ranking without a model: every list votes for its own results.
+ * How much a result's place in its own list says.
  *
- * This is reciprocal rank fusion. The first result of a list gets 1, the next ones a little
- * less, scaled by how much we trust the translation that found them. On its own this comes
- * close to "Russian #1, Chinese #1, English #1, Russian #2...", which is what Translately did
- * in 2024. It is a fair start, but it cannot tell a great answer from a bad one.
+ * This is reciprocal rank fusion: the first result of a list gets 1, the next ones a little
+ * less, scaled by how much we trust the translation that found them. On its own this gives
+ * "Russian #1, Chinese #1, English #1, Russian #2...", which is what Translately did in 2024.
+ * It cannot tell a great answer from a bad one, because every list has a first result.
  */
 const K = 10;
 
@@ -14,35 +15,57 @@ export function listScore(result: Pick<Result, 'rank' | 'query'>): number {
   return (result.query.confidence * (K + 1)) / (K + 1 + result.rank);
 }
 
-/** Next to meaning, the position in the source's own list only breaks near ties. */
-const LIST_WEIGHT = 0.06;
+/** The position in the source's own list only settles near ties. */
+const LIST_WEIGHT = { meaning: 0.06, words: 0.3 };
+/** What it costs without a model to share no important word with the question. */
+const NOTHING_IN_COMMON = 0.5;
+/** What it is worth without a model to come from a source where most results fit the question. */
+const GOOD_SOURCE = 0.4;
 /** Several languages pointing at the same thing is a good sign. */
-const AGREEMENT = { meaning: 0.004, lists: 0.04 };
+const AGREEMENT = { meaning: 0.004, words: 0.02 };
 /**
  * What each earlier result in the same language, or from the same source, costs the next one.
  *
  * Without a model a language costs more. English is asked in more sources than any other language
- * and needs no translation, so with a low cost it takes the whole first page, and nothing we know
- * at that point says that it is better.
+ * and needs no translation, so with a low cost it takes most of the first page, and words alone
+ * are a weak reason to say that it is better.
  */
-const REPEAT = { meaning: { lang: 0.05, source: 0.05 }, lists: { lang: 0.15, source: 0.05 } };
+const REPEAT = { meaning: { lang: 0.05, source: 0.05 }, words: { lang: 0.1, source: 0.03 } };
 
 /**
  * Best results first, whatever language they are in.
  *
  * `similarity[i]` says how close result i is to the query in meaning (see MeaningIndex).
- * Leave it out to rank by list position only. eval/README.md has the measurements.
+ * Without it, results are ranked by the words they share with the query, see wordMatch.
+ * eval/README.md has the measurements.
  */
 export function orderResults(results: Result[], languages: LangCode[], similarity?: number[]): Result[] {
-  const mode = similarity ? 'meaning' : 'lists';
+  const mode = similarity ? 'meaning' : 'words';
+  const closeness = similarity ?? byWords(results);
   const scored = results.map((result, i): Result => {
     const agreement = Math.min(result.alsoIn.length, 5) * AGREEMENT[mode];
-    const base = similarity ? (similarity[i] as number) + LIST_WEIGHT * listScore(result) : listScore(result);
+    const base = (closeness[i] as number) + LIST_WEIGHT[mode] * listScore(result);
     return { ...result, score: base + agreement, meaning: similarity?.[i] };
   });
   const place = new Map(languages.map((lang, i) => [lang, i]));
   scored.sort((a, b) => b.score - a.score || a.rank - b.rank || (place.get(a.lang) ?? 99) - (place.get(b.lang) ?? 99));
   return balance(scored, REPEAT[mode]);
+}
+
+/** How close each result is to the question, as far as words can tell. */
+function byWords(results: Result[]): number[] {
+  const questions = new Questions(results.map((result) => result.query));
+  const matches = results.map((result) => wordMatch(result, questions));
+  // A forum for programmers has something with "soap" in it, once. Everything else it sends is about code.
+  const total = new Map<string, { match: number; results: number }>();
+  results.forEach(({ source }, i) => {
+    const so = total.get(source) ?? { match: 0, results: 0 };
+    total.set(source, { match: so.match + (matches[i] as number), results: so.results + 1 });
+  });
+  return results.map(({ source }, i) => {
+    const { match, results: count } = total.get(source) as { match: number; results: number };
+    return (matches[i] || -NOTHING_IN_COMMON) + (GOOD_SOURCE * match) / count;
+  });
 }
 
 /**
