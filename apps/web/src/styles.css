@@ -575,6 +575,21 @@ footer a + a {
     min-width: 128px;
   }
 }
+@media (max-width: 560px) {
+  .top .doors + .reader {
+    min-width: 0;
+  }
+  .top .doors + .reader span {
+    display: none;
+  }
+  .top .doors + .reader select {
+    width: 100%;
+    max-width: 7rem;
+  }
+  .top.home {
+    gap: 14px;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
