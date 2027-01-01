@@ -34,3 +34,7 @@ export async function translateQuery(
   }
   return languages.map((lang) => found.get(lang) ?? { lang, text, via: 'original', confidence: 0.3 });
 }
+
+/** The languages that nobody could translate into. They are searched with the words as they were typed. */
+export const untranslated = (translations: Translation[]): LangCode[] =>
+  translations.filter((item) => item.via === 'original' && item.confidence < 1).map((item) => item.lang);

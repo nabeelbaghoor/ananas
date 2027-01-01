@@ -18,7 +18,7 @@ A search query is short, and that makes it hard to translate. "Apple" can be a f
 
 1. **Wikipedia.** If the query is the title of an article, the same article in Korean has the word Koreans really use. This is better than machine translation for names, things and ideas, and it is free.
 2. **Your browser.** Chrome and Edge can translate on the device. It is used when the language is already there.
-3. **MyMemory**, a public translation service with a free daily allowance.
+3. **MyMemory**, a public translation service with a free daily allowance. Everybody behind one internet address shares it, so your browser remembers the answers of the last week and nothing is asked twice. When a language could not be translated, the page says so and searches there with the words you typed.
 4. **The original words**, with little confidence. This still finds "Rust" or "Toyota", which are written the same everywhere.
 
 Every translation carries a confidence between 0 and 1. Ranking uses it, so results of a doubtful translation have to be better to get to the top.
@@ -67,13 +67,13 @@ Newspapers do not allow web pages to read their feeds directly. So a GitHub Acti
 
 ## What leaves your browser
 
-There is no Ananas server, no cookie and no analytics. The search itself is a list of requests from your browser to others, and they can see your address and your query like any site you visit:
+There is no Ananas server, no cookie and no analytics. Translations of your searches and of titles are kept in your browser for a week (`ananas.translations` in its local storage) and are never sent anywhere. The search itself is a list of requests from your browser to others, and they can see your address and your query like any site you visit:
 
 | Who                                                                   | What they get                                                                                                 |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
 | Wikipedia, MyMemory                                                   | The query, to translate it. MyMemory is only asked when Wikipedia and your browser do not know.               |
 | The sources in the [README](../README.md#where-the-results-come-from) | The translated query                                                                                          |
-| MyMemory                                                              | The titles of the first few results in other languages, if your browser cannot translate them itself          |
+| MyMemory                                                              | The titles of the first few results that you can see, if your browser cannot translate them itself            |
 | Hugging Face                                                          | A model download, if you turn on ranking by meaning or get the model for the chat. Not your queries.          |
 | GitHub Pages                                                          | The visit to the website. Not your queries: they are after the `#` in the address, which browsers never send. |
 | Google Translate                                                      | Only when you press "Read in ..." on a result                                                                 |

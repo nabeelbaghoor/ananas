@@ -1,5 +1,6 @@
 import { type MeaningIndex, mergeResults, orderResults, type Result, search, type Translation } from '@ananas/core';
 import { useEffect, useRef, useState } from 'react';
+import { memory } from './memory.ts';
 import type { Address } from './state.ts';
 
 export interface SearchState {
@@ -17,13 +18,15 @@ export function useSearch(
   { query, languages }: Address,
   reader: string,
   meaning: MeaningIndex | undefined,
-): SearchState & { stop: () => void } {
+): SearchState & { stop: () => void; again: () => void } {
   const [state, setState] = useState(EMPTY);
   const found = useRef<Result[]>([]);
   const [arrived, setArrived] = useState(0);
+  const [round, setRound] = useState(0);
   const abort = useRef<AbortController>(undefined);
   const wanted = languages.join(',');
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `round` asks for the same search again
   useEffect(() => {
     found.current = [];
     if (!query) {
@@ -40,6 +43,7 @@ export function useSearch(
       { query, languages: wanted.split(',') },
       {
         signal: controller.signal,
+        memory,
         // "same" means the Ananas server is also the one serving this page, as in docker-compose.yml.
         server: import.meta.env.VITE_SERVER === 'same' ? location.origin : import.meta.env.VITE_SERVER,
         dataUrl: new URL('.', location.href.split('#')[0]).href,
@@ -58,7 +62,7 @@ export function useSearch(
       if (abort.current === controller) finish();
     });
     return () => controller.abort();
-  }, [query, wanted, reader]);
+  }, [query, wanted, reader, round]);
 
   // Putting results in order is separate from finding them: it also runs when the model gets ready.
   // biome-ignore lint/correctness/useExhaustiveDependencies: `arrived` says that `found` has changed
@@ -82,5 +86,5 @@ export function useSearch(
     };
   }, [arrived, meaning, query, reader, wanted, state.translations]);
 
-  return { ...state, stop: () => abort.current?.abort() };
+  return { ...state, stop: () => abort.current?.abort(), again: () => setRound((count) => count + 1) };
 }

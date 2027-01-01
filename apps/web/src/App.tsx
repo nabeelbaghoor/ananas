@@ -1,4 +1,4 @@
-import { getLanguage, type Kind } from '@ananas/core';
+import { browserPairStatus, getLanguage, type Kind, openBrowserPair, untranslated } from '@ananas/core';
 import { type MouseEvent, useEffect, useMemo, useState } from 'react';
 import { LanguagePicker } from './components/LanguagePicker.tsx';
 import { Passport } from './components/Passport.tsx';
@@ -7,7 +7,7 @@ import { ResultItem } from './components/ResultItem.tsx';
 import { RightNow } from './components/RightNow.tsx';
 import { SearchBox } from './components/SearchBox.tsx';
 import { WordWall } from './components/WordWall.tsx';
-import { preferredLanguage, TextContext, translator, UI_LANGUAGES } from './i18n.ts';
+import { languageList, preferredLanguage, TextContext, translator, UI_LANGUAGES } from './i18n.ts';
 import { useMeaning } from './meaning.ts';
 import { CHAT_URL, REPO } from './site.ts';
 import { useAddress } from './state.ts';
@@ -26,7 +26,7 @@ export function App() {
   const [shown, setShown] = useState(PAGE);
   const t = useMemo(() => translator(reader), [reader]);
   const meaning = useMeaning();
-  const { busy, translations, results, silent, stop } = useSearch(address, reader, meaning.index);
+  const { busy, from, translations, results, silent, stop, again } = useSearch(address, reader, meaning.index);
 
   useEffect(() => {
     document.documentElement.lang = reader;
@@ -43,7 +43,26 @@ export function App() {
   const inKind = results.filter((result) => !kind || result.kind === kind);
   const visible = inKind.filter((result) => !only || result.lang === only || result.alsoIn.some((item) => item.lang === only));
   const page = visible.slice(0, shown);
-  const { read, missingPacks, getPacks, loading } = useReader(page, reader);
+  const { read, missingPacks, getPacks, loading } = useReader(page, reader, !busy);
+
+  const asTyped = untranslated(translations);
+  const [queryPacks, setQueryPacks] = useState<string[]>([]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `asTyped` is a new list every time, but only changes with `translations`
+  useEffect(() => {
+    let stale = false;
+    setQueryPacks([]);
+    void Promise.all(asTyped.map(async (lang) => ((await browserPairStatus(from, lang)) === 'download' ? [lang] : []))).then((found) => {
+      if (!stale) setQueryPacks(found.flat());
+    });
+    return () => {
+      stale = true;
+    };
+  }, [translations, from]);
+  /** Both directions start inside the click, or the browser refuses the download. */
+  const getAllPacks = async () => {
+    await Promise.allSettled([getPacks(), ...queryPacks.map((lang) => openBrowserPair(from, lang))]);
+    if (queryPacks.length > 0) again();
+  };
   const go = (query: string) => setAddress({ ...address, query });
   const goHome = (event: MouseEvent) => {
     event.preventDefault();
@@ -141,12 +160,13 @@ export function App() {
               <p className="hint">
                 <a href={`${CHAT_URL}#${new URLSearchParams({ q: address.query, in: address.languages.join(',') })}`}>{t('chatInstead')}</a>
               </p>
+              {asTyped.length > 0 && <p className="hint">{t('untranslated', { languages: languageList(asTyped, reader) })}</p>}
               {meaning.state.status === 'off' && results.length > 0 && <p className="hint">{t('meaningWhy')}</p>}
               {meaning.state.status === 'failed' && <p className="hint">{t('meaningFailed')}</p>}
-              {missingPacks.length > 0 && (
+              {missingPacks.length + queryPacks.length > 0 && (
                 <div className="packs">
                   <p>{t('packs')}</p>
-                  <button type="button" onClick={getPacks} disabled={loading}>
+                  <button type="button" onClick={getAllPacks} disabled={loading}>
                     {t(loading ? 'packsLoading' : 'packsButton')}
                   </button>
                 </div>

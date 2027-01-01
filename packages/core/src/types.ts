@@ -1,3 +1,5 @@
+import type { TranslationMemory } from './translate/memory.ts';
+
 /** ISO 639-1 style code used across the project, for example "ko", "ur" or "zh". */
 export type LangCode = string;
 
@@ -60,6 +62,8 @@ export interface SourceQuery {
 export interface Context {
   fetchJson<T = unknown>(url: string, init?: RequestInit): Promise<T>;
   signal?: AbortSignal;
+  /** Translations from earlier searches. Without one, everything is asked again. */
+  memory?: TranslationMemory;
   /** Base address of an Ananas server. Only set when one is running. */
   server?: string;
   /** Where static data files such as the news index live. */
@@ -128,6 +132,7 @@ export interface SearchOptions {
   sources?: Source[];
   translators?: Translator[];
   embedder?: Embedder;
+  memory?: TranslationMemory;
   signal?: AbortSignal;
   server?: string;
   dataUrl?: string;
