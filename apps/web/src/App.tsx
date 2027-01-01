@@ -26,7 +26,7 @@ export function App() {
   const [shown, setShown] = useState(PAGE);
   const t = useMemo(() => translator(reader), [reader]);
   const meaning = useMeaning();
-  const { busy, from, translations, results, silent, stop, again } = useSearch(address, reader, meaning.index);
+  const { busy, settled, from, translations, results, silent, stop, again } = useSearch(address, reader, meaning.index);
 
   useEffect(() => {
     document.documentElement.lang = reader;
@@ -136,7 +136,7 @@ export function App() {
             <section className="list">
               <div className="status">
                 <p role="status">
-                  {busy
+                  {!settled
                     ? t('searching', { count: address.languages.length })
                     : visible.length > 0
                       ? t('found', { count: visible.length, languages: new Set(visible.map((result) => result.lang)).size })
