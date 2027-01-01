@@ -37,6 +37,7 @@
   "placesWhy": "Ces sites sont populaires dans chaque pays et difficiles à trouver de l’extérieur. Les liens ouvrent leur propre recherche avec vos mots déjà traduits.",
   "rightNow": "En ce moment, partout dans le monde",
   "rightNowWhy": "Le dernier titre de journaux dans {count} langues, avec leurs propres mots.",
+  "untranslated": "Votre recherche n'a pas pu être traduite pour l'instant dans ces langues : {languages}. Nous y avons cherché avec vos propres mots.",
   "noAnswer": "Pas de réponse de {sources}.",
   "more": "Afficher plus",
   "all": "Toutes",

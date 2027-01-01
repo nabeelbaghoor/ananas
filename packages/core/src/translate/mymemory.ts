@@ -2,6 +2,7 @@ import { withParams } from '../http.ts';
 import { getLanguage } from '../languages.ts';
 import { fold } from '../text.ts';
 import type { Context, LangCode, Translation, Translator } from '../types.ts';
+import { recall } from './memory.ts';
 
 interface Match {
   segment: string;
@@ -35,16 +36,19 @@ export const myMemoryTranslator: Translator = {
   id: 'mymemory',
   async translate(text, from, to, ctx) {
     if (new TextEncoder().encode(text).length > 480) return [];
+    const { translations, missing, keep } = recall('mymemory', text, from, to, ctx);
     const answers = await Promise.allSettled(
-      to.map(async (lang): Promise<Translation | undefined> => {
+      missing.map(async (lang): Promise<Translation | undefined> => {
         const best =
           bestMatch(text, lang, await ask(text, from, lang, ctx)) ??
           // The full stop makes its memory a little less sure, and then it translates the text itself.
           bestMatch(text, lang, await ask(`${text}.`, from, lang, ctx));
-        return best && { lang, text: best.text, via: 'mymemory', confidence: 0.85 * Math.min(1, best.match) };
+        const found = best && { lang, text: best.text, via: 'mymemory', confidence: 0.85 * Math.min(1, best.match) };
+        keep(lang, found);
+        return found;
       }),
     );
-    return answers.flatMap((answer) => (answer.status === 'fulfilled' && answer.value ? [answer.value] : []));
+    return [...translations, ...answers.flatMap((answer) => (answer.status === 'fulfilled' && answer.value ? [answer.value] : []))];
   },
 };
 

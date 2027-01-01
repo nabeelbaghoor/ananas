@@ -40,6 +40,10 @@ export function languageName(code: string, reader: string): string {
   }
 }
 
+/** "Korean, Urdu and Hindi", the way the reader's language joins a list. */
+export const languageList = (codes: string[], reader: string): string =>
+  new Intl.ListFormat(reader, { type: 'conjunction' }).format(codes.map((code) => languageName(code, reader)));
+
 const regions = new Map<string, Intl.DisplayNames>();
 export function countryName(code: string, reader: string): string {
   try {

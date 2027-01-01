@@ -2,6 +2,7 @@ import { ask, getLanguage, isKnownLanguage } from '@ananas/core';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { LanguagePicker } from '../components/LanguagePicker.tsx';
 import { preferredLanguage, TextContext, translator, UI_LANGUAGES } from '../i18n.ts';
+import { memory } from '../memory.ts';
 import { REPO, ROOT, SEARCH_URL } from '../site.ts';
 import { readAddress } from '../state.ts';
 import { Composer } from './Composer.tsx';
@@ -75,6 +76,7 @@ export function ChatApp() {
             dataUrl: ROOT,
             server: import.meta.env.VITE_SERVER === 'same' ? location.origin : import.meta.env.VITE_SERVER,
             signal,
+            memory,
             onEvent(event) {
               if (signal.aborted) return;
               if (event.type === 'plan') change({ plan: event.plan, status: event.plan.titles.length > 0 ? 'searching' : 'writing' });

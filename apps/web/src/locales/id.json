@@ -37,6 +37,7 @@
   "placesWhy": "Situs-situs ini populer di negaranya tetapi sulit ditemukan dari luar. Tautannya membuka pencarian mereka dengan kata yang sudah diterjemahkan.",
   "rightNow": "Saat ini di seluruh dunia",
   "rightNowWhy": "Judul terbaru dari surat kabar dalam {count} bahasa, dengan kata-kata mereka sendiri.",
+  "untranslated": "Pencarianmu belum bisa diterjemahkan ke {languages} saat ini, jadi di sana kami mencari dengan kata yang kamu ketik.",
   "noAnswer": "Tidak ada jawaban dari {sources}.",
   "more": "Tampilkan lagi",
   "all": "Semua",

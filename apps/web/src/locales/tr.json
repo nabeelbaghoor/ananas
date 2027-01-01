@@ -37,6 +37,7 @@
   "placesWhy": "Bu siteler kendi ülkelerinde çok kullanılır ama dışarıdan bulmak zordur. Bağlantılar, kelimelerin çevrilmiş hâliyle sitelerin kendi aramasını açar.",
   "rightNow": "Şu anda dünyada",
   "rightNowWhy": "{count} dildeki gazetelerin en son başlığı, kendi sözleriyle.",
+  "untranslated": "Araman şu anda şu dillere çevrilemedi: {languages}. Orada yazdığın kelimelerle aradık.",
   "noAnswer": "{sources} yanıt vermedi.",
   "more": "Daha fazla göster",
   "all": "Hepsi",

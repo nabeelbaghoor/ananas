@@ -35,7 +35,7 @@ export function ResultItem({ result, reader, readable }: { result: Result; reade
   ];
   const also = [...new Map(result.alsoIn.map((item) => [item.lang, item])).values()].filter((item) => item.lang !== result.lang);
   return (
-    <li className="result">
+    <li className="result" data-result={result.id}>
       <div className="result-top">
         <span className="tag" title={languageName(result.lang, reader)} lang={result.lang}>
           {lang.name}

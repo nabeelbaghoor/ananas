@@ -37,6 +37,7 @@
   "placesWhy": "Diese Seiten sind in ihrem Land beliebt und von außen schwer zu finden. Die Links öffnen deren eigene Suche mit deinen schon übersetzten Wörtern.",
   "rightNow": "Gerade jetzt, rund um die Welt",
   "rightNowWhy": "Die neueste Schlagzeile aus Zeitungen in {count} Sprachen, in ihren eigenen Worten.",
+  "untranslated": "Deine Suche konnte gerade nicht übersetzt werden in: {languages}. Dort haben wir mit deinen eigenen Worten gesucht.",
   "noAnswer": "Keine Antwort von {sources}.",
   "more": "Mehr anzeigen",
   "all": "Alle",

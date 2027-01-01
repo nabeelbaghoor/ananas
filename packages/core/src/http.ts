@@ -1,3 +1,4 @@
+import type { TranslationMemory } from './translate/memory.ts';
 import type { Context } from './types.ts';
 
 export class HttpError extends Error {
@@ -40,6 +41,7 @@ export function createContext(options: {
   timeoutMs?: number;
   server?: string;
   dataUrl?: string;
+  memory?: TranslationMemory;
 }): Context {
   const doFetch = options.fetch ?? globalThis.fetch.bind(globalThis);
   const timeoutMs = options.timeoutMs ?? 9000;
@@ -47,6 +49,7 @@ export function createContext(options: {
     signal: options.signal,
     server: options.server,
     dataUrl: options.dataUrl,
+    memory: options.memory,
     async fetchJson<T>(url: string, init: RequestInit = {}): Promise<T> {
       const host = hostOf(url);
       await acquire(host);

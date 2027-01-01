@@ -1,5 +1,6 @@
 import { browserPairStatus, createContext, myMemoryTranslator, openBrowserPair, type Result } from '@ananas/core';
 import { useCallback, useEffect, useState } from 'react';
+import { memory as savedTranslations } from './memory.ts';
 
 export interface Readable {
   title: string;
@@ -13,11 +14,27 @@ const key = (reader: string, text: string) => `${reader}|${text}`;
 /** The free service allows about 5,000 characters a day, so without a browser translator only the first titles are translated. */
 const TITLES_WITHOUT_BROWSER = 8;
 
+/** Waits until somebody can see the result. Lists that do not mark their items count as visible. */
+function onScreen(id: string, signal: AbortSignal): Promise<void> {
+  const element = document.querySelector(`[data-result="${CSS.escape(id)}"]`);
+  if (!element) return Promise.resolve();
+  return new Promise((resolve) => {
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      observer.disconnect();
+      resolve();
+    });
+    observer.observe(element);
+    signal.addEventListener('abort', () => observer.disconnect());
+  });
+}
+
 /**
  * Makes results readable in the reader's own language.
- * Best case the browser does it on the device. Otherwise the first few titles go to MyMemory.
+ * Best case the browser does it on the device. Otherwise the first few titles go to MyMemory, once
+ * `settled` says that the order will not change any more and only when somebody can see them.
  */
-export function useReader(results: Result[], reader: string) {
+export function useReader(results: Result[], reader: string, settled = true) {
   const [, refresh] = useState(0);
   const [missingPacks, setMissingPacks] = useState<string[]>([]);
   const [loading, setLoading] = useState(false);
@@ -28,6 +45,7 @@ export function useReader(results: Result[], reader: string) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: `signature` stands for `foreign`, `round` for new language packs
   useEffect(() => {
     let stale = false;
+    const left = new AbortController();
     const languages = [...new Set(foreign.map((result) => result.lang))];
     void (async () => {
       const status = new Map(await Promise.all(languages.map(async (lang) => [lang, await browserPairStatus(lang, reader)] as const)));
@@ -47,22 +65,27 @@ export function useReader(results: Result[], reader: string) {
             }
           }),
       ).catch(() => {});
-      const ctx = createContext({});
+      // The last results are put in order a moment after the search ends.
+      if (settled) await new Promise((resolve) => setTimeout(resolve, 400));
+      if (!settled || stale) return;
+      const ctx = createContext({ memory: savedTranslations, signal: left.signal });
       const rest = foreign
         .slice(0, TITLES_WITHOUT_BROWSER)
         .filter((item) => status.get(item.lang) !== 'ready' && !memory.has(key(reader, item.title)));
       for (const item of rest) {
-        if (stale) return;
-        const [answer] = await myMemoryTranslator.translate(item.title, item.lang, [reader], ctx);
-        if (!answer) return; // Most likely today's allowance is used up.
-        memory.set(key(reader, item.title), answer.text);
-        refresh((count) => count + 1);
+        void onScreen(item.id, left.signal).then(async () => {
+          const [answer] = await myMemoryTranslator.translate(item.title, item.lang, [reader], ctx);
+          if (!answer) return;
+          memory.set(key(reader, item.title), answer.text);
+          refresh((count) => count + 1);
+        });
       }
     })();
     return () => {
       stale = true;
+      left.abort();
     };
-  }, [signature, reader, round]);
+  }, [signature, reader, round, settled]);
 
   /** Has to be called from a click, or the browser refuses the download. */
   const getPacks = useCallback(async () => {
