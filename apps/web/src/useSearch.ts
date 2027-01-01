@@ -1,32 +1,32 @@
 import { type MeaningIndex, mergeResults, orderResults, type Result, search, type Translation } from '@ananas/core';
 import { useEffect, useRef, useState } from 'react';
 import { memory } from './memory.ts';
+import { type Progress, progressOf } from './progress.ts';
 import type { Address } from './state.ts';
 
-export interface SearchState {
-  busy: boolean;
+interface SearchState extends Progress {
   from: string;
   translations: Translation[];
   results: Result[];
   silent: string[];
 }
 
-const EMPTY: SearchState = { busy: false, from: 'en', translations: [], results: [], silent: [] };
+const EMPTY: SearchState = { id: '', running: false, arrived: 0, listed: 0, from: 'en', translations: [], results: [], silent: [] };
 
 /** Runs the search and keeps the list in order while results arrive. */
 export function useSearch(
   { query, languages }: Address,
   reader: string,
   meaning: MeaningIndex | undefined,
-): SearchState & { stop: () => void; again: () => void } {
+): Omit<SearchState, keyof Progress> & { busy: boolean; settled: boolean; stop: () => void; again: () => void } {
   const [state, setState] = useState(EMPTY);
   const found = useRef<Result[]>([]);
-  const [arrived, setArrived] = useState(0);
   const [round, setRound] = useState(0);
   const abort = useRef<AbortController>(undefined);
   const wanted = languages.join(',');
+  const id = query && [round, reader, wanted, query].join('|');
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `round` asks for the same search again
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `id` has all of them, and `round` to ask for the same search again
   useEffect(() => {
     found.current = [];
     if (!query) {
@@ -36,8 +36,8 @@ export function useSearch(
     const controller = new AbortController();
     abort.current = controller;
     const silent = new Set<string>();
-    setState({ ...EMPTY, busy: true });
-    const finish = () => setState((now) => ({ ...now, busy: false, silent: [...silent] }));
+    setState({ ...EMPTY, id, running: true });
+    const finish = () => setState((now) => ({ ...now, running: false, silent: [...silent] }));
 
     search(
       { query, languages: wanted.split(',') },
@@ -54,7 +54,8 @@ export function useSearch(
             setState((now) => ({ ...now, from, translations: event.translations }));
           } else if (event.type === 'results') {
             found.current.push(...event.results);
-            setArrived((count) => count + 1);
+            const arrived = found.current.length;
+            setState((now) => ({ ...now, arrived }));
           } else if (event.type === 'failure') silent.add(event.source);
         },
       },
@@ -62,17 +63,18 @@ export function useSearch(
       if (abort.current === controller) finish();
     });
     return () => controller.abort();
-  }, [query, wanted, reader, round]);
+  }, [id]);
 
   // Putting results in order is separate from finding them: it also runs when the model gets ready.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `arrived` says that `found` has changed
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `state.arrived` says that `found` has changed
   useEffect(() => {
     if (found.current.length === 0) return;
     let stale = false;
     const timer = setTimeout(async () => {
+      const listed = found.current.length;
       const merged = mergeResults(found.current, reader);
       const order = wanted.split(',');
-      const show = (results: Result[]) => !stale && setState((now) => ({ ...now, results }));
+      const show = (results: Result[]) => !stale && setState((now) => ({ ...now, results, listed }));
       if (!meaning) return show(orderResults(merged, order));
       try {
         show(orderResults(merged, order, await meaning.similarities(query, state.translations, merged)));
@@ -84,7 +86,16 @@ export function useSearch(
       stale = true;
       clearTimeout(timer);
     };
-  }, [arrived, meaning, query, reader, wanted, state.translations]);
+  }, [state.arrived, meaning, query, reader, wanted, state.translations]);
 
-  return { ...state, stop: () => abort.current?.abort(), again: () => setRound((count) => count + 1) };
+  const { from, translations, results, silent } = state;
+  return {
+    ...progressOf(state, id),
+    from,
+    translations,
+    results,
+    silent,
+    stop: () => abort.current?.abort(),
+    again: () => setRound((count) => count + 1),
+  };
 }
