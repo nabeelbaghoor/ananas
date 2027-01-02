@@ -18,7 +18,7 @@ A search query is short, and that makes it hard to translate. "Apple" can be a f
 
 1. **Wikipedia.** If the query is the title of an article, the same article in Korean has the word Koreans really use. This is better than machine translation for names, things and ideas, and it is free.
 2. **Your browser.** Chrome and Edge can translate on the device. It is used when the language is already there.
-3. **MyMemory**, a public translation service with a free daily allowance. Everybody behind one internet address shares it, so your browser remembers the answers of the last week and nothing is asked twice. When a language could not be translated, the page says so and searches there with the words you typed.
+3. **MyMemory**, a public translation service with a free daily allowance. Everybody behind one internet address shares it, so your browser remembers the answers of the last week and nothing is asked twice. When the day is used up it is left alone for 15 minutes. When a language could not be translated, the page says so and searches there with the words you typed.
 4. **The original words**, with little confidence. This still finds "Rust" or "Toyota", which are written the same everywhere.
 
 Every translation carries a confidence between 0 and 1. Ranking uses it, so results of a doubtful translation have to be better to get to the top.

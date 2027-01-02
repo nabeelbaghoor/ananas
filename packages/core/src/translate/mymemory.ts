@@ -1,8 +1,8 @@
-import { withParams } from '../http.ts';
+import { HttpError, withParams } from '../http.ts';
 import { getLanguage } from '../languages.ts';
 import { fold } from '../text.ts';
 import type { Context, LangCode, Translation, Translator } from '../types.ts';
-import { recall } from './memory.ts';
+import { recall, type TranslationMemory } from './memory.ts';
 
 interface Match {
   segment: string;
@@ -26,6 +26,15 @@ const code = (lang: LangCode) => CODES[lang] ?? lang;
 const TRUSTED = 60;
 
 /**
+ * Once the day's allowance is gone, every further question only costs time. We look again after a
+ * while, because somebody who changes to another network may have some left there.
+ */
+const REST_MS = 15 * 60 * 1000;
+const restUntil = new WeakMap<TranslationMemory, number>();
+const rest = ({ memory }: Context) => memory && restUntil.set(memory, Date.now() + REST_MS);
+const rests = ({ memory }: Context) => memory !== undefined && Date.now() < (restUntil.get(memory) ?? 0);
+
+/**
  * MyMemory is a free translation memory. No key, but each visitor gets about 5,000
  * characters a day, so it comes after Wikipedia and after the browser's own translator.
  *
@@ -37,6 +46,7 @@ export const myMemoryTranslator: Translator = {
   async translate(text, from, to, ctx) {
     if (new TextEncoder().encode(text).length > 480) return [];
     const { translations, missing, keep } = recall('mymemory', text, from, to, ctx);
+    if (rests(ctx)) return translations;
     const answers = await Promise.allSettled(
       missing.map(async (lang): Promise<Translation | undefined> => {
         const best =
@@ -54,9 +64,14 @@ export const myMemoryTranslator: Translator = {
 
 async function ask(text: string, from: LangCode, lang: LangCode, ctx: Context): Promise<Match[]> {
   const url = withParams('https://api.mymemory.translated.net/get', { q: text, langpair: `${code(from)}|${code(lang)}` });
-  const data = await ctx.fetchJson<Answer>(url);
-  // When something is wrong the service answers 200 and puts the warning in the translation.
-  if (Number(data.responseStatus) !== 200 || data.quotaFinished) throw new Error('has no translations left for today');
+  const data = await ctx.fetchJson<Answer>(url).catch((error: unknown) => {
+    if (error instanceof HttpError && error.status === 429) rest(ctx);
+    throw error;
+  });
+  // Some refusals come as a 200, with the warning in the place of the translation.
+  const usedUp = Number(data.responseStatus) === 429 || data.quotaFinished;
+  if (usedUp) rest(ctx);
+  if (usedUp || Number(data.responseStatus) !== 200) throw new Error('has no translation for us now');
   return data.matches ?? [];
 }
 
