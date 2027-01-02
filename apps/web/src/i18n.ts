@@ -1,5 +1,6 @@
 import { getLanguage, normalizeCode } from '@ananas/core';
 import { createContext, useContext } from 'react';
+import { fill } from './fill.ts';
 import en from './locales/en.json';
 
 export type TextKey = keyof typeof en;
@@ -21,8 +22,11 @@ export type Translate = (key: TextKey, values?: Record<string, string | number>)
 
 export function translator(lang: string): Translate {
   const own = texts.get(lang) ?? {};
-  return (key, values = {}) =>
-    (own[key] ?? en[key]).replace(/\{(\w+)\}/g, (whole, name: string) => (name in values ? String(values[name]) : whole));
+  return (key, values = {}) => {
+    const text = own[key];
+    // A text that is still missing is in English, and counts like English.
+    return text === undefined ? fill(en[key], values, 'en') : fill(text, values, lang);
+  };
 }
 
 export const TextContext = createContext<Translate>(translator('en'));

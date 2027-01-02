@@ -61,7 +61,7 @@ To find `search`, search for the word `test` on the site and look at the address
 
 ## Improve a translation
 
-The interface texts are in [`apps/web/src/locales`](apps/web/src/locales), one file per language. The ones we have are first drafts. Write the way people really speak, not word for word from English. Keep the parts in curly brackets, like `{count}`.
+The interface texts are in [`apps/web/src/locales`](apps/web/src/locales), one file per language. The ones we have are first drafts. Write the way people really speak, not word for word from English. Keep the parts in curly brackets, like `{count}`. Where the word changes with the number, give every form your language has: `{count, plural, one {# result} other {# results}}`. English needs two, Russian four, Japanese none. The `#` is the number, and the tests tell you when a form is missing.
 
 For a new language, copy `en.json`, name it with the [two-letter code](https://en.wikipedia.org/wiki/List_of_ISO_639_language_codes), and translate the texts on the right. It appears in the menu by itself.
 
