@@ -7,7 +7,7 @@ export { mergeResults } from './rank/merge.ts';
 export { balance, listScore, orderResults } from './rank/order.ts';
 export { DEFAULT_TRANSLATORS, search, toResults } from './search.ts';
 export { SOURCES } from './sources/index.ts';
-export { type Headline, type NewsIndex, searchHeadlines } from './sources/news.ts';
+export { type Headline, type NewsIndex, newestPerLanguage, searchHeadlines } from './sources/news.ts';
 export { fold, plainText, safeUrl, shorten } from './text.ts';
 export { browserCanTranslate, browserPairStatus, browserTranslator, openBrowserPair } from './translate/browser.ts';
 export { translateQuery, untranslated } from './translate/chain.ts';

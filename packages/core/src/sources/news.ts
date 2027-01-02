@@ -17,6 +17,26 @@ export interface NewsIndex {
   headlines: Headline[];
 }
 
+/**
+ * The newest headline in each language, from a newspaper that is really from there if we have one.
+ * The BBC writes in many languages, but its Urdu page is still London looking at Pakistan.
+ */
+export function newestPerLanguage({ built, headlines, outlets }: NewsIndex): NewsIndex {
+  const fromAbroad = (item: Headline) => item.l !== 'en' && ['GB', 'US'].includes(outlets[item.o]?.country ?? '');
+  const newest = new Map<string, Headline>();
+  for (const item of headlines) {
+    const have = newest.get(item.l);
+    if (!have || (fromAbroad(have) && !fromAbroad(item))) newest.set(item.l, item);
+  }
+  const chosen = [...newest.values()].sort((a, b) => b.d - a.d);
+  const used = [...new Set(chosen.map((item) => item.o))];
+  return {
+    built,
+    outlets: used.flatMap((index) => outlets[index] ?? []),
+    headlines: chosen.map(({ s: _, ...item }) => ({ ...item, o: used.indexOf(item.o) })),
+  };
+}
+
 let loaded: { url: string; index: Promise<NewsIndex> } | undefined;
 
 export function loadNews(ctx: Context): Promise<NewsIndex> {
