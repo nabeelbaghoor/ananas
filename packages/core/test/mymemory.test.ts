@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createContext } from '../src/index.ts';
 import { bestMatch, myMemoryTranslator } from '../src/translate/mymemory.ts';
 
@@ -48,6 +48,8 @@ describe('bestMatch', () => {
 });
 
 describe('myMemoryTranslator', () => {
+  afterEach(() => void vi.useRealTimers());
+
   const answering = (reply: (query: string) => unknown) => {
     const asked: string[] = [];
     const fetch = (async (url: string) => {
@@ -69,9 +71,36 @@ describe('myMemoryTranslator', () => {
     expect(asked).toEqual(['how to make soap', 'how to make soap.']);
   });
 
-  it('does not ask again when the day is used up', async () => {
-    const { asked, ctx } = answering(() => ({ responseStatus: 429, quotaFinished: true, matches: [] }));
+  it('asks other languages when one is refused', async () => {
+    const { asked, ctx: plain } = answering(() => ({ responseStatus: '403', matches: '' }));
+    const ctx = { ...plain, memory: { get: () => undefined, set: () => {} } };
+    await myMemoryTranslator.translate('tea', 'en', ['xx'], ctx);
+    await myMemoryTranslator.translate('tea', 'en', ['es'], ctx);
+    expect(asked).toHaveLength(2);
+  });
+
+  it.each([
+    ['as it says so today', () => new Response('{"responseStatus":429,"matches":""}', { status: 429 })],
+    ['with a status of 200', () => Response.json({ responseStatus: 429, quotaFinished: true, matches: [] })],
+  ])('rests for a while when the day is used up, %s', async (_, reply) => {
+    vi.useFakeTimers({ toFake: ['Date'] });
+    let asked = 0;
+    const fetch = (async () => {
+      asked++;
+      return reply();
+    }) as unknown as typeof globalThis.fetch;
+    const known = new Map([['mymemory|en|de|tea', { text: 'Tee', confidence: 0.8 }]]);
+    const memory = { get: (key: string) => known.get(key), set: () => {} };
+    const ctx = createContext({ fetch, memory });
+
     expect(await myMemoryTranslator.translate('tea', 'en', ['es'], ctx)).toEqual([]);
-    expect(asked).toHaveLength(1);
+    expect(asked).toBe(1);
+    // What it said before is still good.
+    expect(await myMemoryTranslator.translate('tea', 'en', ['de', 'es'], ctx)).toMatchObject([{ lang: 'de', text: 'Tee' }]);
+    expect(asked).toBe(1);
+
+    vi.setSystemTime(Date.now() + 16 * 60 * 1000);
+    await myMemoryTranslator.translate('tea', 'en', ['es'], ctx);
+    expect(asked).toBe(2);
   });
 });

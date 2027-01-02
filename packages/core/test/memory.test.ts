@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { createContext, myMemoryTranslator, type TranslationMemory, untranslated, wikipediaTranslator } from '../src/index.ts';
 
 function remembering(reply: (url: URL) => unknown) {
@@ -14,6 +14,8 @@ function remembering(reply: (url: URL) => unknown) {
 const machine = (segment: string, translation: string) => ({ segment, translation, match: 0.85, quality: 70, 'created-by': 'MT!' });
 
 describe('remembering translations', () => {
+  afterEach(() => void vi.useRealTimers());
+
   it('does not ask MyMemory twice, and asks only for a language that is new', async () => {
     const { asked, ctx } = remembering((url) => ({
       responseStatus: 200,
@@ -28,12 +30,14 @@ describe('remembering translations', () => {
   });
 
   it('remembers that MyMemory does not know, but not that the day was used up', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] });
     let usedUp = true;
     const { asked, ctx } = remembering(() =>
       usedUp ? { responseStatus: 429, quotaFinished: true, matches: [] } : { responseStatus: 200, matches: [] },
     );
     await myMemoryTranslator.translate('tea', 'en', ['es'], ctx);
     usedUp = false;
+    vi.setSystemTime(Date.now() + 16 * 60 * 1000);
     await myMemoryTranslator.translate('tea', 'en', ['es'], ctx);
     expect(asked).toHaveLength(3); // once while used up, then "tea" and "tea."
     await myMemoryTranslator.translate('tea', 'en', ['es'], ctx);
