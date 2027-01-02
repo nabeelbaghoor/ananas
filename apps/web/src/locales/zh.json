@@ -30,7 +30,7 @@
   "meaningStarting": "正在启动模型",
   "meaningOn": "已按含义排序",
   "meaningFailed": "无法加载模型。结果仍按原位置排序。",
-  "packs": "你的浏览器可以自己翻译这些结果，免费且保护隐私。",
+  "packs": "你的浏览器可以自己翻译，免费且保护隐私。",
   "packsButton": "获取语言包",
   "packsLoading": "正在获取语言包",
   "places": "当地人在哪里搜索",
