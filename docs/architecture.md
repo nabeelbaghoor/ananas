@@ -63,7 +63,7 @@ The page is `apps/web/chat/index.html`, published at `ananas.earth/chat/`. GitHu
 
 ## News
 
-Newspapers do not allow web pages to read their feeds directly. So a GitHub Action reads all feeds in `data/news.json` every few hours and publishes one small file with titles, links and short summaries. Your browser downloads that file and searches it locally.
+Newspapers do not allow web pages to read their feeds directly. So a GitHub Action reads all feeds in `data/news.json` every few hours and publishes one small file with titles, links and short summaries. Your browser downloads that file with your first search and looks through it locally. The start page only needs the newest headline of each language, so those have their own tiny file, `now.json`.
 
 ## What leaves your browser
 

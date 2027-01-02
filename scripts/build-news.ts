@@ -1,14 +1,16 @@
 /**
  * Reads the feed of every outlet in data/news.json and writes one small file the web app can
- * search. GitHub Actions runs this a few times a day (.github/workflows/site.yml).
+ * search, and a tiny one next to it (now.json) for the start page. GitHub Actions runs this a few
+ * times a day (.github/workflows/site.yml).
  *
  *   npm run news                            # writes apps/web/public/news.json
  *   npm run news -- --only ko,ja            # just some languages, handy when adding an outlet
  *   npm run news -- --previous <url>        # keep recent headlines from an earlier build
  */
 import fs from 'node:fs/promises';
+import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { fold, type Headline, type NewsIndex, plainText, safeUrl, shorten } from '@ananas/core';
+import { fold, type Headline, type NewsIndex, newestPerLanguage, plainText, safeUrl, shorten } from '@ananas/core';
 import { decodeFeed, parseFeed } from './feed.ts';
 
 interface Outlet {
@@ -115,6 +117,7 @@ const index: NewsIndex = {
   headlines: [...headlines.values()].sort((a, b) => b.d - a.d),
 };
 await fs.writeFile(values.out, JSON.stringify(index));
+await fs.writeFile(path.join(path.dirname(values.out), 'now.json'), JSON.stringify(newestPerLanguage(index)));
 
 const working = report.filter((line) => !line.startsWith('x')).length;
 console.log(report.sort().join('\n'));

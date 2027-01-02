@@ -6,3 +6,4 @@ dist
 coverage
 .cache
 apps/web/public/news.json
+apps/web/public/now.json
